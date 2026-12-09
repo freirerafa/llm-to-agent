@@ -6,6 +6,8 @@
 
 Página da aula: **https://freirerafa.github.io/llm-to-agent/pt/**
 
+Vídeo da aula: **https://www.youtube.com/watch?v=mL4p7oDi4EU**
+
 Repositório da aula 1 de 6, gratuita, para quem trabalha com redes, segurança ou desenvolvimento e está começando em inteligência artificial. O vídeo mostra quatro experimentos rodando em um notebook. Aqui você roda os mesmos quatro na sua máquina, faz o desafio e revisa com o quiz.
 
 | | O que acontece | Comando |

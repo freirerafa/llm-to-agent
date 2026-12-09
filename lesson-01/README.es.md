@@ -6,6 +6,8 @@
 
 Página de la clase: **https://freirerafa.github.io/llm-to-agent/es/**
 
+Video de la clase: **https://www.youtube.com/watch?v=mL4p7oDi4EU** (elige el audio en español en la configuración del reproductor)
+
 Repositorio de la clase 1 de 6, gratuita, para quien trabaja en redes, seguridad o desarrollo y está empezando con inteligencia artificial. El video muestra cuatro experimentos corriendo en una laptop. Aquí corres los mismos cuatro en tu máquina, haces el desafío y repasas con el quiz.
 
 | | Qué pasa | Comando |

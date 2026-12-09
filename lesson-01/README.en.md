@@ -6,6 +6,8 @@
 
 Lesson page: **https://freirerafa.github.io/llm-to-agent/en/**
 
+Lesson video: **https://www.youtube.com/watch?v=mL4p7oDi4EU** (choose the English audio track in the player settings)
+
 Repository for lesson 1 of 6, free, for people who work in networking, security or development and are getting started with artificial intelligence. The video shows four experiments running on a laptop. Here you run the same four on your machine, take the challenge and review with the quiz.
 
 | | What happens | Command |

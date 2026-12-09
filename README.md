@@ -6,6 +6,8 @@
 
 Página do curso: **https://freirerafa.github.io/llm-to-agent/pt/**
 
+Vídeo da aula 1 (com áudio em português, inglês e espanhol): **https://www.youtube.com/watch?v=mL4p7oDi4EU**
+
 Seis aulas gratuitas para quem trabalha com redes, segurança ou desenvolvimento e está começando em inteligência artificial. Cada aula tem uma pasta com os experimentos do vídeo, que rodam na sua máquina com um modelo local, um desafio com teste automático, um quiz de revisão e o resumo em PDF em português, inglês e espanhol.
 
 | Aula | Pasta | O que você roda |
@@ -33,6 +35,8 @@ Os requisitos de cada aula estão no README da pasta dela.
 
 Course page: **https://freirerafa.github.io/llm-to-agent/en/**
 
+Lesson 1 video (audio in Portuguese, English and Spanish): **https://www.youtube.com/watch?v=mL4p7oDi4EU**
+
 Six free lessons for people who work in networking, security or development and are starting out in artificial intelligence. Each lesson has a folder with the experiments from the video, which run on your machine with a local model, a challenge with an automatic check, a review quiz and a PDF summary in Portuguese, English and Spanish.
 
 | Lesson | Folder | What you run |
@@ -51,6 +55,8 @@ Each new lesson goes here, with its own folder. The requirements are in each les
 ## Español
 
 Página del curso: **https://freirerafa.github.io/llm-to-agent/es/**
+
+Video de la clase 1 (audio en portugués, inglés y español): **https://www.youtube.com/watch?v=mL4p7oDi4EU**
 
 Seis clases gratuitas para quienes trabajan con redes, seguridad o desarrollo y están empezando en inteligencia artificial. Cada clase tiene una carpeta con los experimentos del video, que corren en tu máquina con un modelo local, un desafío con prueba automática, un quiz de repaso y el resumen en PDF en portugués, inglés y español.
 

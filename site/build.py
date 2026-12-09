@@ -19,7 +19,7 @@ DOCS = ROOT / "docs"
 IMG = DOCS / "assets" / "img"
 REPO = "https://github.com/freirerafa/llm-to-agent"
 SITE = "https://freirerafa.github.io/llm-to-agent"
-VIDEO_ID = ""  # YouTube id of lesson 1 (one video, three audio tracks); empty shows the placeholder
+VIDEO_ID = "mL4p7oDi4EU"  # YouTube id of lesson 1 (one video, three audio tracks); empty shows the placeholder
 LANGS = ["pt", "en", "es"]
 HTML_LANG = {"pt": "pt-BR", "en": "en", "es": "es"}
 UTM = "utm_source=llm-to-agent&utm_medium=referral&utm_campaign=lesson-01"
