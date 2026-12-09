@@ -17,6 +17,15 @@ import urllib.request
 MODEL = "qwen3.5:4b-q4_K_M"
 URL = "http://localhost:11434/api/chat"
 
+
+def _color(code):
+    """Brand colors in the terminal (24-bit ANSI). Off when piped, with NO_COLOR or TERM=dumb."""
+    on = sys.stdout.isatty() and not os.environ.get("NO_COLOR") and os.environ.get("TERM") != "dumb"
+    return (lambda s: f"\033[{code}m{s}\033[0m") if on else (lambda s: s)
+
+
+BLUE, GREEN, RED, BOLD = _color("1;38;2;0;178;255"), _color("38;2;54;179;126"), _color("38;2;229;56;77"), _color("1")
+
 # Each fact: the words that prove it is there (any of them, case-insensitive),
 # and the words the final question must NOT contain. "domingo" covers pt and es.
 FACTS = [
@@ -129,7 +138,7 @@ def main():
     path = pathlib.Path(argv[0] if argv else pathlib.Path(__file__).parent / "solution.py")
     shown = os.path.relpath(path)  # short path for the messages
 
-    print(f"\n{T['title']}\n{T['file']}: {shown}\n")
+    print(f"\n{BLUE(T['title'])}\n{T['file']}: {shown}\n")
 
     # 1. Load the student's file.
     if not path.exists():
@@ -157,7 +166,7 @@ def main():
 
     def report(ok, label, why=""):
         nonlocal failures
-        print(f"  [{'PASS' if ok else 'FAIL'}] {label}" + ("" if ok else f"\n         -> {why}"))
+        print(f"  [{GREEN('PASS') if ok else RED('FAIL')}] {label}" + ("" if ok else f"\n         -> {why}"))
         if not ok:
             failures += 1
 
@@ -202,9 +211,9 @@ def main():
 
     print()
     if failures:
-        print(T["fail"].format(n=failures, p=shown))
+        print(RED(T["fail"].format(n=failures, p=shown)))
         return 1
-    print(T["pass"])
+    print(GREEN(T["pass"]))
     return 0
 
 

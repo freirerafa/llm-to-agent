@@ -1,6 +1,10 @@
+![Lesson 1 of 6 · From LLM to agent](../docs/assets/img/banner-lesson-01-en.png)
+
 # Lesson 1 · From LLM to agent
 
 [Português](README.md) · **English** · [Español](README.es.md) · [All lessons](../README.md)
+
+Lesson page: **https://freirerafa.github.io/llm-to-agent/en/**
 
 Repository for lesson 1 of 6, free, for people who work in networking, security or development and are getting started with artificial intelligence. The video shows four experiments running on a laptop. Here you run the same four on your machine, take the challenge and review with the quiz.
 
@@ -31,7 +35,7 @@ Works on macOS and Linux. On Windows, use WSL.
 
 ```sh
 git clone https://github.com/freirerafa/llm-to-agent.git
-cd llm-to-agent/01-do-llm-ao-agente
+cd llm-to-agent/lesson-01
 make setup-check     # checks everything and tells you what is missing
 make help            # lists the commands
 ```

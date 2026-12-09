@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From LLM to agent · Lesson 1 of 6 · Rafael Freire</title>
+<meta name="description" content="Lesson 1 of 6, free: four experiments with a local model, a challenge with an automatic check and a review quiz.">
+<meta property="og:title" content="From LLM to agent · Lesson 1 of 6">
+<meta property="og:description" content="Lesson 1 of 6, free: four experiments with a local model, a challenge with an automatic check and a review quiz.">
+<meta property="og:image" content="https://freirerafa.github.io/llm-to-agent/assets/img/social-preview.png">
+<meta property="og:url" content="https://freirerafa.github.io/llm-to-agent/en/"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://freirerafa.github.io/llm-to-agent/en/"><link rel="alternate" hreflang="pt-BR" href="https://freirerafa.github.io/llm-to-agent/pt/"><link rel="alternate" hreflang="en" href="https://freirerafa.github.io/llm-to-agent/en/"><link rel="alternate" hreflang="es" href="https://freirerafa.github.io/llm-to-agent/es/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">From LLM to agent<span>6 lessons</span></a><nav class="langs"><a href="../pt/" hreflang="pt-BR">PT</a><a href="../en/" hreflang="en" class=on>EN</a><a href="../es/" hreflang="es">ES</a></nav></div></header>
+<div class="hero"><div class="wrap"><div>
+<div class="kick">Lesson 1 of 6</div><h1>From LLM to agent</h1><p class="lead">Four experiments that run on your machine, with a local model. A challenge with an automatic check and a review quiz.</p>
+<div class="ladder">LLM<i>→</i>harness<i>→</i>agent</div>
+<div class="btns"><a class="btn pri" href="../assets/pdf/aula-01.en.pdf">Download the PDF</a><a class="btn sec" href="https://github.com/freirerafa/llm-to-agent/blob/main/lesson-01/README.en.md">View on GitHub</a></div>
+</div><div class="video">▶ Lesson 1 video</div></div></div>
+<div class="bar"></div>
+<main class="wrap">
+<section><p class="idea">The model is a function: text in, text out. Everything you call “the AI” is a program around it.</p></section>
+<section id="start"><h2 class="kick">Get started</h2><div class="start">
+<div><p>Works on macOS and Linux. On Windows, use WSL.</p><ul><li><b>Ollama</b> running, with the lesson's model (about 3.3 GB)</li><li><b>Python 3.8</b> or newer, standard library only</li><li><b>curl</b> and <b>jq</b> for experiment 3</li><li><b>openssl</b> and <b>Docker</b> for experiment 4</li><li>Optional: a terminal agent and <code>tiktoken</code></li></ul></div>
+<pre class="term"><span class="c"># 1</span>
+ollama pull qwen3.5:4b-q4_K_M
+<span class="c"># 2</span>
+git clone https://github.com/freirerafa/llm-to-agent.git
+cd llm-to-agent/lesson-01
+make setup-check
+make help</pre></div></section>
+<section><h2 class="kick">The experiments</h2><div class="cards4"><div class="card"><div class="n">01</div><h3>The next token</h3><p>A small model answers with no internet, and you see the chance of each next piece of text.</p><span class="cmd">$ make exp1</span></div><div class="card"><div class="n">02</div><h3>Tokens</h3><p>Plain text, logs, IPv6 and hashes cut by the tokenizer. And the model getting letter counts wrong.</p><span class="cmd">$ make exp2</span></div><div class="card"><div class="n">03</div><h3>The model does not remember you</h3><p>Three calls, the history sent again and the context window filling up.</p><span class="cmd">$ make exp3</span></div><div class="card"><div class="n">04</div><h3>The same task on three steps</h3><p>Does the certificate expire in 30 days? In a chat, in a terminal agent and in an agent that works on its own.</p><span class="cmd">$ make exp4-up</span></div></div></section>
+<section><div class="cards2">
+<div class="card"><div class="kick amber">Challenge</div><h3>Three facts, without repeating the question</h3><p>Make the local model remember three facts by building the history. An automatic check grades it.</p><span class="cmd">$ make check</span></div>
+<div class="card"><div class="kick green">Quiz</div><h3>10 review questions</h3><p>In the terminal, with an explanation for each answer. The answer key is also in the PDF.</p><span class="cmd">$ make quiz LANG=en</span></div>
+</div></section>
+<section id="myrmex"><div class="myrmex"><div>
+<img class="logo" src="../assets/img/myrmex-on-dark.svg" alt="MYRMEX">
+<div class="kick">From the lab to the company</div><p class="body">In experiment 4 you allowed three commands and blocked the rest. In a company, MYRMEX works the same way: it handles the day-to-day tickets and runs your security tools, works within the rule you approved and records every step.</p><p class="lema">You decide. MYRMEX does the work. AINEXT governs.</p>
+<div class="btns"><a class="btn pri" href="https://myrmex.ai/?utm_source=llm-to-agent&utm_medium=referral&utm_campaign=lesson-01" target="_blank" rel="noopener">Meet MYRMEX →</a></div></div>
+<div class="shot"><img src="../assets/img/myrmex-rule.jpg" alt="MYRMEX demo interface"><small>MYRMEX demo interface</small></div></div>
+<div class="ads"><a class="ad" href="https://myrmex.ai/?utm_source=llm-to-agent&utm_medium=referral&utm_campaign=lesson-01" target="_blank" rel="noopener">
+<img src="../assets/img/myrmex-on-light.svg" alt="MYRMEX"><h3>From audit to remediation.</h3><q>Check configuration gaps and prepare the fixes.</q>
+<ul><li>Find configuration gaps</li><li>Authorize remediation</li><li>Record evidence</li></ul><div class="go"><b>See it in action ↗</b><span>myrmex.ai</span></div></a><a class="ad" href="https://myrmex.ai/?utm_source=llm-to-agent&utm_medium=referral&utm_campaign=lesson-01" target="_blank" rel="noopener">
+<img src="../assets/img/myrmex-on-light.svg" alt="MYRMEX"><h3>From alert to investigation.</h3><q>Investigate this alert and gather the evidence.</q>
+<ul><li>Connect the signals</li><li>Investigate the cause</li><li>Decide what comes next</li></ul><div class="go"><b>See it in action ↗</b><span>myrmex.ai</span></div></a></div></section>
+</main>
+<footer><div class="wrap"><div class="who"><b>Rafael Freire</b><span>CTO at <img src="../assets/img/ainext.png" alt="AINEXT"></span></div>
+<nav><a href="https://www.linkedin.com/in/rafael-freire-26381451" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/rfreire.io" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@freireio" target="_blank" rel="noopener">TikTok</a><a href="https://github.com/freirerafa/llm-to-agent">GitHub</a></nav><small>MIT licensed. All lab data is fictional.</small></div></footer>
+</body></html>
