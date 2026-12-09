@@ -111,6 +111,19 @@ T = {
         "role": "CTO en", "foot": "Material con licencia MIT. Todos los datos del lab son ficticios.",
     },
 }
+# The six lessons. Only lesson 1 is out; the others show "coming soon" (no dates on purpose).
+LESSONS = {
+    "pt": ["Do LLM ao agente", "Como o agente ganha ferramentas", "Onde o agente quebra",
+           "Guardrails e privacidade", "Gateway de IA", "Seu primeiro agente em Go com ADK"],
+    "en": ["From LLM to agent", "How the agent gets tools", "Where the agent breaks",
+           "Guardrails and privacy", "AI gateway", "Your first agent in Go with ADK"],
+    "es": ["Del LLM al agente", "Cómo el agente obtiene herramientas", "Dónde se rompe el agente",
+           "Guardrails y privacidad", "Gateway de IA", "Tu primer agente en Go con ADK"],
+}
+LESSONS_OUT = 1
+SCHED = {"pt": ("As 6 aulas", "Aula", "Esta aula", "Em breve"),
+         "en": ("The 6 lessons", "Lesson", "This lesson", "Coming soon"),
+         "es": ("Las 6 clases", "Clase", "Esta clase", "Próximamente")}
 LANG_NAME = {"pt": "PT", "en": "EN", "es": "ES"}
 README = {"pt": "README.md", "en": "README.en.md", "es": "README.es.md"}
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/in/rafael-freire-26381451"),
@@ -194,12 +207,20 @@ footer .who img { height: 30px; }
 footer nav { display: flex; gap: 18px; font-size: 14px; }
 footer nav a { color: var(--mut); }
 footer small { color: var(--mut); font-size: 13px; width: 100%; }
+.cards6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.lesson { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.lesson .n { font: 600 12px GeistMono, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.lesson b { font-size: 15px; line-height: 1.3; flex: 1; }
+.lesson .st { font: 600 12px GeistMono, monospace; color: var(--mut); }
+.lesson.on { background: var(--navy); border-color: var(--navy); color: #E8EEF5; }
+.lesson.on .n { color: var(--soft); } .lesson.on .st { color: var(--sky); }
 @media (max-width: 900px) {
+  .cards6 { grid-template-columns: repeat(3, 1fr); }
   .hero .wrap, .start, .myrmex, .ads, .cards2 { grid-template-columns: 1fr; }
   .cards4 { grid-template-columns: 1fr 1fr; }
   .hero h1 { font-size: 42px; }
 }
-@media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } .wrap { padding: 0 20px; } .myrmex { padding: 26px; } }
+@media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } .cards6 { grid-template-columns: 1fr 1fr; } .wrap { padding: 0 20px; } .myrmex { padding: 26px; } }
 """
 
 
@@ -223,6 +244,10 @@ def page(lang):
 <img src="../assets/img/myrmex-on-light.svg" alt="MYRMEX"><h3>{e(h)}</h3><q>{e(q)}</q>
 <ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul><div class="go"><b>{e(t["ad_cta"])} ↗</b><span>myrmex.ai</span></div></a>'''
                   for h, q, xs in t["ads"])
+    st, word, here, soon = SCHED[lang]
+    sched = "".join(f'<div class="lesson{" on" if i == 1 else ""}"><span class="n">{word} {i}</span><b>{e(x)}</b>'
+                    f'<span class="st">{e(here if i == 1 else "" if i <= LESSONS_OUT else soon)}</span></div>'
+                    for i, x in enumerate(LESSONS[lang], 1))
     social = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -259,6 +284,7 @@ make help</pre></div></section>
 <div class="card"><div class="kick amber">{e(t["ch"])}</div><h3>{e(t["ch_t"])}</h3><p>{e(t["ch_d"])}</p><span class="cmd">$ make check</span></div>
 <div class="card"><div class="kick green">{e(t["qz"])}</div><h3>{e(t["qz_t"])}</h3><p>{e(t["qz_d"])}</p><span class="cmd">$ make quiz LANG={lang}</span></div>
 </div></section>
+<section id="lessons"><h2 class="kick">{e(st)}</h2><div class="cards6">{sched}</div></section>
 <section id="myrmex"><div class="myrmex"><div>
 <img class="logo" src="../assets/img/myrmex-on-dark.svg" alt="MYRMEX">
 <div class="kick">{e(t["m_kick"])}</div><p class="body">{e(t["m_body"])}</p><p class="lema">{e(t["m_lema"])}</p>

@@ -11,8 +11,13 @@ Seis aulas gratuitas para quem trabalha com redes, segurança ou desenvolvimento
 | Aula | Pasta | O que você roda |
 |---|---|---|
 | 1 · Do LLM ao agente | [`lesson-01`](lesson-01/) | O próximo token, tokens de log e hash, o histórico e a janela de contexto, a mesma tarefa no chat e no agente |
+| 2 · Como o agente ganha ferramentas | em breve | |
+| 3 · Onde o agente quebra | em breve | |
+| 4 · Guardrails e privacidade | em breve | |
+| 5 · Gateway de IA | em breve | |
+| 6 · Seu primeiro agente em Go com ADK | em breve | |
 
-As próximas aulas entram aqui, uma pasta por aula.
+Cada aula nova entra aqui, com a pasta dela.
 
 ```sh
 git clone https://github.com/freirerafa/llm-to-agent.git
@@ -33,8 +38,13 @@ Six free lessons for people who work in networking, security or development and 
 | Lesson | Folder | What you run |
 |---|---|---|
 | 1 · From LLM to agent | [`lesson-01`](lesson-01/README.en.md) | The next token, tokens in logs and hashes, history and the context window, the same task in a chat and in an agent |
+| 2 · How the agent gets tools | coming soon | |
+| 3 · Where the agent breaks | coming soon | |
+| 4 · Guardrails and privacy | coming soon | |
+| 5 · AI gateway | coming soon | |
+| 6 · Your first agent in Go with ADK | coming soon | |
 
-The next lessons go here, one folder each. The requirements are in each lesson's README.
+Each new lesson goes here, with its own folder. The requirements are in each lesson's README.
 
 ---
 
@@ -47,8 +57,13 @@ Seis clases gratuitas para quienes trabajan con redes, seguridad o desarrollo y 
 | Clase | Carpeta | Qué ejecutas |
 |---|---|---|
 | 1 · Del LLM al agente | [`lesson-01`](lesson-01/README.es.md) | El siguiente token, tokens de logs y hashes, el historial y la ventana de contexto, la misma tarea en un chat y en un agente |
+| 2 · Cómo el agente obtiene herramientas | próximamente | |
+| 3 · Dónde se rompe el agente | próximamente | |
+| 4 · Guardrails y privacidad | próximamente | |
+| 5 · Gateway de IA | próximamente | |
+| 6 · Tu primer agente en Go con ADK | próximamente | |
 
-Las próximas clases van aquí, una carpeta por clase. Los requisitos están en el README de cada clase.
+Cada clase nueva va aquí, con su propia carpeta. Los requisitos están en el README de cada clase.
 
 ---
 

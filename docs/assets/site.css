@@ -76,9 +76,17 @@ footer .who img { height: 30px; }
 footer nav { display: flex; gap: 18px; font-size: 14px; }
 footer nav a { color: var(--mut); }
 footer small { color: var(--mut); font-size: 13px; width: 100%; }
+.cards6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.lesson { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.lesson .n { font: 600 12px GeistMono, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.lesson b { font-size: 15px; line-height: 1.3; flex: 1; }
+.lesson .st { font: 600 12px GeistMono, monospace; color: var(--mut); }
+.lesson.on { background: var(--navy); border-color: var(--navy); color: #E8EEF5; }
+.lesson.on .n { color: var(--soft); } .lesson.on .st { color: var(--sky); }
 @media (max-width: 900px) {
+  .cards6 { grid-template-columns: repeat(3, 1fr); }
   .hero .wrap, .start, .myrmex, .ads, .cards2 { grid-template-columns: 1fr; }
   .cards4 { grid-template-columns: 1fr 1fr; }
   .hero h1 { font-size: 42px; }
 }
-@media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } .wrap { padding: 0 20px; } .myrmex { padding: 26px; } }
+@media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } .cards6 { grid-template-columns: 1fr 1fr; } .wrap { padding: 0 20px; } .myrmex { padding: 26px; } }
