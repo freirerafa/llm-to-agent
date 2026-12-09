@@ -1,0 +1,205 @@
+"""Build the lesson PDFs: docs/aula-01.<lang>.md -> .html -> .pdf (pt, en, es).
+
+The quiz and its answer key come from quiz/questions.json, so the PDF and the
+terminal quiz never disagree. HTML is made with a tiny Markdown subset converter
+(standard library only). The PDF is printed by headless Chrome/Chromium.
+
+Usage: python3 docs/build.py [--html-only]
+"""
+import html
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+DOCS = pathlib.Path(__file__).resolve().parent
+ROOT = DOCS.parent
+LANGS = ["pt", "en", "es"]
+
+LABELS = {
+    "pt": {"quiz": "Quiz de revisão", "quiz_note": "No terminal: <code>make quiz LANG=pt</code>. Gabarito no fim.",
+           "key": "Gabarito", "footer": "Aula 1 de 6 · Rafael Freire · licença MIT"},
+    "en": {"quiz": "Review quiz", "quiz_note": "In the terminal: <code>make quiz LANG=en</code>. Answer key at the end.",
+           "key": "Answer key", "footer": "Lesson 1 of 6 · Rafael Freire · MIT license"},
+    "es": {"quiz": "Quiz de repaso", "quiz_note": "En la terminal: <code>make quiz LANG=es</code>. Respuestas al final.",
+           "key": "Respuestas", "footer": "Clase 1 de 6 · Rafael Freire · licencia MIT"},
+}
+
+CSS = """
+@page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42;
+       color: #23272b; margin: 0; }
+h1 { font-size: 21pt; color: #1f4d3d; margin: 0 0 2pt 0; letter-spacing: -0.3pt; }
+p.sub { color: #5b6168; margin: 0 0 8pt 0; font-size: 9pt; }
+h2 { font-size: 12.5pt; color: #1f4d3d; margin: 12pt 0 5pt 0; padding: 2pt 0 2pt 7pt;
+     border-left: 4pt solid #2f7a5f; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 8pt 0 3pt 0; color: #2b3036; break-after: avoid; }
+p { margin: 4pt 0; }
+ul, ol { margin: 3pt 0 4pt 0; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+code { font-family: Menlo, "SF Mono", Consolas, monospace; font-size: 8.4pt; background: #eef1ee;
+       padding: 0.5pt 2.5pt; border-radius: 2pt; }
+pre { background: #f4f6f3; border-left: 3pt solid #9cbfb0; padding: 5pt 7pt; margin: 4pt 0 5pt 0;
+      white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8pt; line-height: 1.35; }
+blockquote { margin: 6pt 0 8pt 0; padding: 6pt 9pt; background: #edf4f0; border-radius: 3pt; color: #1d3b30; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt 0; font-size: 8.8pt; break-inside: avoid; }
+th, td { border-bottom: 0.6pt solid #cfd6d1; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e3ebe6; color: #1f4d3d; }
+a { color: #1f6b52; text-decoration: none; }
+.quiz { columns: 2; column-gap: 14pt; font-size: 8.8pt; }
+.quiz .q { break-inside: avoid; margin: 0 0 6pt 0; }
+.quiz .q p { margin: 0 0 1.5pt 0; font-weight: 600; }
+.quiz ol { list-style: lower-alpha; margin: 0; padding-left: 14pt; }
+.quiz li { margin: 0.5pt 0; }
+.key { font-size: 8.4pt; break-inside: avoid; }
+.key td.n { width: 18pt; font-weight: 600; } .key td.a { width: 16pt; font-weight: 700; color: #1f6b52; }
+.foot { margin-top: 10pt; padding-top: 4pt; border-top: 0.6pt solid #cfd6d1; color: #7a8087; font-size: 8pt; }
+"""
+
+
+def inline(text):
+    """Inline Markdown: `code`, **bold**, [text](url). Everything else is escaped."""
+    parts = re.split(r"(`[^`]+`)", text)
+    out = []
+    for p in parts:
+        if p.startswith("`") and p.endswith("`") and len(p) > 1:
+            out.append(f"<code>{html.escape(p[1:-1])}</code>")
+            continue
+        p = html.escape(p, quote=False)
+        p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
+        p = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', p)
+        out.append(p)
+    return "".join(out)
+
+
+def md_to_html(md):
+    lines = md.splitlines()
+    out, para, i = [], [], 0
+
+    def flush():
+        if para:
+            out.append(f"<p>{inline(' '.join(para))}</p>")
+            para.clear()
+
+    while i < len(lines):
+        line = lines[i]
+        s = line.strip()
+        if s.startswith("```"):
+            flush()
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i])
+                i += 1
+            out.append(f"<pre><code>{html.escape(chr(10).join(code))}</code></pre>")
+        elif not s:
+            flush()
+        elif s.startswith("<"):
+            flush()
+            out.append(s)
+        elif s.startswith("#"):
+            flush()
+            level = len(s) - len(s.lstrip("#"))
+            out.append(f"<h{level}>{inline(s[level:].strip())}</h{level}>")
+        elif s.startswith("> "):
+            flush()
+            quote = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quote.append(lines[i].strip()[1:].strip())
+                i += 1
+            out.append(f"<blockquote><p>{inline(' '.join(quote))}</p></blockquote>")
+            continue
+        elif s.startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            head, body = rows[0], [r for r in rows[1:] if not all(set(c) <= set("-: ") for c in r)]
+            t = "<table><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr>"
+            t += "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+            out.append(t + "</table>")
+            continue
+        elif re.match(r"^(- |\d+\. )", s):
+            flush()
+            ordered = bool(re.match(r"^\d+\. ", s))
+            items = []
+            while i < len(lines) and re.match(r"^(- |\d+\. )", lines[i].strip()):
+                items.append(re.sub(r"^(- |\d+\. )", "", lines[i].strip()))
+                i += 1
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
+            continue
+        else:
+            para.append(s)
+        i += 1
+    flush()
+    return "\n".join(out)
+
+
+def quiz_html(lang):
+    data = json.loads((ROOT / "quiz" / "questions.json").read_text(encoding="utf-8"))[lang]
+    L = LABELS[lang]
+    qs = data["questions"]
+    h = [f"<h2>{L['quiz']}</h2>", f"<p>{L['quiz_note']}</p>", '<div class="quiz">']
+    for n, q in enumerate(qs, 1):
+        opts = "".join(f"<li>{inline(o)}</li>" for o in q["options"])
+        h.append(f'<div class="q"><p>{n}. {inline(q["q"])}</p><ol>{opts}</ol></div>')
+    h.append("</div>")
+    h.append(f"<h3>{L['key']}</h3>")
+    h.append('<table class="key">' + "".join(
+        f'<tr><td class="n">{n}</td><td class="a">{"abcd"[q["answer"]]}</td><td>{inline(q["why"])}</td></tr>'
+        for n, q in enumerate(qs, 1)) + "</table>")
+    return "\n".join(h)
+
+
+def build_html(lang):
+    md = (DOCS / f"aula-01.{lang}.md").read_text(encoding="utf-8")
+    body = md_to_html(md).replace("<!-- QUIZ -->", quiz_html(lang))
+    title = md.splitlines()[0].lstrip("# ").strip()
+    doc = (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
+           f"<style>{CSS}</style></head><body>\n{body}\n"
+           f'<p class="foot">{LABELS[lang]["footer"]}</p>\n</body></html>\n')
+    path = DOCS / f"aula-01.{lang}.html"
+    path.write_text(doc, encoding="utf-8")
+    return path
+
+
+def find_chrome():
+    for c in [os.environ.get("CHROME"),
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+              "/Applications/Chromium.app/Contents/MacOS/Chromium",
+              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser")]:
+        if c and os.path.exists(c):
+            return c
+    return None
+
+
+def main():
+    htmls = [build_html(lang) for lang in LANGS]
+    print("html: " + ", ".join(p.name for p in htmls))
+    if "--html-only" in sys.argv:
+        return 0
+    chrome = find_chrome()
+    if not chrome:
+        print("Chrome/Chromium not found: open the .html files and print to PDF, or set CHROME=/path/to/chrome.")
+        return 1
+    with tempfile.TemporaryDirectory() as profile:  # throwaway profile, does not touch your browser
+        for p in htmls:
+            pdf = p.with_suffix(".pdf")
+            subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                            f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", p.as_uri()],
+                           check=True, capture_output=True, timeout=120)
+            print(f"pdf:  {pdf.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1 · From LLM to agent</title><style>
+@page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42;
+       color: #23272b; margin: 0; }
+h1 { font-size: 21pt; color: #1f4d3d; margin: 0 0 2pt 0; letter-spacing: -0.3pt; }
+p.sub { color: #5b6168; margin: 0 0 8pt 0; font-size: 9pt; }
+h2 { font-size: 12.5pt; color: #1f4d3d; margin: 12pt 0 5pt 0; padding: 2pt 0 2pt 7pt;
+     border-left: 4pt solid #2f7a5f; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 8pt 0 3pt 0; color: #2b3036; break-after: avoid; }
+p { margin: 4pt 0; }
+ul, ol { margin: 3pt 0 4pt 0; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+code { font-family: Menlo, "SF Mono", Consolas, monospace; font-size: 8.4pt; background: #eef1ee;
+       padding: 0.5pt 2.5pt; border-radius: 2pt; }
+pre { background: #f4f6f3; border-left: 3pt solid #9cbfb0; padding: 5pt 7pt; margin: 4pt 0 5pt 0;
+      white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8pt; line-height: 1.35; }
+blockquote { margin: 6pt 0 8pt 0; padding: 6pt 9pt; background: #edf4f0; border-radius: 3pt; color: #1d3b30; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt 0; font-size: 8.8pt; break-inside: avoid; }
+th, td { border-bottom: 0.6pt solid #cfd6d1; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e3ebe6; color: #1f4d3d; }
+a { color: #1f6b52; text-decoration: none; }
+.quiz { columns: 2; column-gap: 14pt; font-size: 8.8pt; }
+.quiz .q { break-inside: avoid; margin: 0 0 6pt 0; }
+.quiz .q p { margin: 0 0 1.5pt 0; font-weight: 600; }
+.quiz ol { list-style: lower-alpha; margin: 0; padding-left: 14pt; }
+.quiz li { margin: 0.5pt 0; }
+.key { font-size: 8.4pt; break-inside: avoid; }
+.key td.n { width: 18pt; font-weight: 600; } .key td.a { width: 16pt; font-weight: 700; color: #1f6b52; }
+.foot { margin-top: 10pt; padding-top: 4pt; border-top: 0.6pt solid #cfd6d1; color: #7a8087; font-size: 8pt; }
+</style></head><body>
+<h1>Lesson 1 · From LLM to agent</h1>
+<p class="sub">Summary of lesson 1 of 6 · Rafael Freire · the commands run in the lesson's repository (<code>make help</code>)</p>
+<blockquote><p><strong>The idea of the lesson:</strong> the model is a function. Text in, text out. Everything you know as "the AI" is a program around it.</p></blockquote>
+<h2>Experiment 1 · The model with no internet</h2>
+<p><strong>Sandra's ticket (security):</strong> can we run AI on an isolated network?</p>
+<pre><code>ollama run qwen3.5:4b-q4_K_M --verbose &quot;In two sentences: why would a security team ...&quot;
+python3 exp1-next-token/next.py &quot;The firewall blocked the&quot;</code></pre>
+<ul><li>With Wi-Fi off, ping does not go out and the web chat does not load. The 3.3 GB model on disk answers, with <strong>0 outbound connections</strong>.</li><li>Question and answer: almost <strong>100 tokens</strong> (30 in).</li><li><code>next.py</code> shows the chance of each next piece: <code>connection</code> 13%, <code>request</code> 9%, <code>traffic</code> 6%. Then <code>to</code> 32%, <code>the</code> 58%... and out comes "The firewall blocked the connection to the server."</li><li>On the log line <code>[UFW</code>, it bets on <code>BLOCK</code> at 72%. Nobody wrote that rule: it saw enough logs in training.</li></ul>
+<p><strong>Concepts:</strong> next token and chance · temperature (in normal use it draws among the top ones, which is why the same question gets different answers) · parameters (about 4 billion numbers) and neural network · trained once, with a cutoff date, like factory firmware · the chat as a <code>SYSTEM / USER / ASSISTANT</code> script (system prompt) · open model, LLM vs SLM · prompt and token · likely is not true.</p>
+<h2>Experiment 2 · The tokenizer eats the log</h2>
+<p><strong>Vlad's ticket (networking):</strong> 2 GB of firewall logs, and the AI choked.</p>
+<pre><code>make exp2         # count.py and count_a.py
+make exp2-log     # gen_log.py 400 and measure_log.py</code></pre>
+<table><tr><th>Sample</th><th>Characters</th><th>Tokens (local model)</th><th>Characters per token</th></tr><tr><td>The firewall blocked the connection.</td><td>36</td><td>6</td><td>6.0</td></tr><tr><td>Firewall syslog line</td><td>178</td><td>116</td><td>1.5</td></tr><tr><td>IPv6 <code>2001:db8:85a3::8a2e:370:7334</code></td><td>28</td><td>26</td><td>1.1</td></tr><tr><td>SHA-256</td><td>64</td><td>54</td><td>1.2</td></tr></table>
+<ul><li><strong>Counting letters fails:</strong> "how many 'a' in this hash?" In 5 runs: 4, 2, 2, 0, 3. In 20, it was right 3 times (the answer is 3). It sees pieces like <code>acf</code> and <code>eda</code>, not letters.</li><li><strong>Vlad's math:</strong> 117 tokens per log line. 2 GB ≈ 1.45 billion tokens ≈ 5,531 reads of the 256K-token window.</li></ul>
+<p><strong>Concepts:</strong> token and tokenizer · everything is counted in tokens (limit, price, time) · logs, IPv6 and hashes yield 4 to 5 times less than plain text.</p>
+<h2>Experiment 3 · The model does not remember you</h2>
+<p><strong>Debora's ticket (development):</strong> she gave the rules at the start of the chat, and the assistant forgot them.</p>
+<pre><code>sh exp3-history/1-tell.sh     # &quot;My name is Debora ... Reply ok.&quot;   -&gt; ok              (30 tokens)
+sh exp3-history/2-ask.sh      # &quot;What is my name?&quot;                  -&gt; does not know   (17 tokens)
+sh exp3-history/3-history.sh  # history + question                  -&gt; Your name is Debora. (46 tokens)
+python3 exp3-history/turns.py        # 20 turns, full window
+python3 exp3-history/turns.py 512    # 20 turns, 512-token window</code></pre>
+<ul><li>Each call is <strong>stateless</strong>. A chat seems to remember because it re-sends the history: the input goes from 17 to 46 tokens.</li><li>In 20 short questions, the input goes from <strong>37 to 1,115 tokens</strong>.</li><li>Rule on turn 1: maintenance "Sunday at 03:00". On turn 20, with the full window: <strong>"Sunday at 03:00"</strong>. With a 512-token window: Ollama cuts the oldest messages, the rule goes out, and the answer becomes <strong>"Friday, October 25th"</strong>, invented and said with confidence.</li></ul>
+<p><strong>Concepts:</strong> stateless (like HTTP, the cookie goes with every request) · history · context window · cutting (Ollama) and compaction (agent tools) · hallucination · memory is a file (<code>AGENTS.md</code>), put at the top of the script every session.</p>
+<h2>Experiment 4 · The same task on three steps</h2>
+<p><strong>Task:</strong> does the lab server's TLS certificate expire in the next 30 days?</p>
+<pre><code>make exp4-up      # 12-day certificate + nginx on 127.0.0.1:8443
+make exp4-agent   # agent rules: only openssl, echo and date
+make exp4-check   # the same command, by hand</code></pre>
+<table><tr><th>Step</th><th>What it did</th><th>Result</th></tr><tr><td>Web chat</td><td>Explained how to check with <code>openssl</code></td><td>Did not touch the server; tokens not visible</td></tr><tr><td>Terminal agent</td><td>Ran <code>openssl s_client ... -checkend 2592000</code></td><td>Expires on Dec 20, <strong>12 days</strong>; noticed it is self-signed; ≈ <strong>150 thousand tokens</strong> in 2 trips to the model, for a question of about 20</td></tr><tr><td>Agent that works on its own</td><td>Refused <code>localhost</code> (it runs elsewhere), read the certificate file</td><td>The same 12 days; check scheduled every Monday</td></tr></table>
+<p><strong>The ladder:</strong> LLM (the model) → harness (the program around it: tools, context, loop) → framework (a library to build your own harness) → agent (model + tools + instructions + goal) → agentic (degree of autonomy).</p>
+<p><strong>Tool call:</strong> the model writes a request ("I want to run this command"), the harness runs it and returns the output as a new line, and the model answers on the second trip. Agent loop: gather context, act, verify, repeat.</p>
+<h2>Challenge</h2>
+<p>Make the local model remember <strong>three facts</strong> by building the history, <strong>without repeating them in the question</strong>: the host <code>portal.loopback.lab</code>, the TLS port <code>8443</code> and maintenance on Sunday at 03:00. Edit <code>build_messages()</code> in <code>challenge/solution.py</code> and run <code>make check LANG=en</code>. The test checks that the history has earlier messages, that the final question does not repeat the facts and that the answer contains all three.</p>
+<h2>Review quiz</h2>
+<p>In the terminal: <code>make quiz LANG=en</code>. Answer key at the end.</p>
+<div class="quiz">
+<div class="q"><p>1. next.py showed what the model does at each step. What is it?</p><ol><li>It looks up the answer in a database of ready-made sentences</li><li>It computes the chance of each possible next piece of text and picks one</li><li>It searches the internet and summarizes what it finds</li><li>It runs rules someone wrote for each topic</li></ol></div>
+<div class="q"><p>2. The 3 GB file holds about 4 billion numbers. What happens to them while you chat?</p><ol><li>They change with every message, and the model learns from you</li><li>They change once a day, with everyone's chats</li><li>Nothing: they were set in training, which stopped at a date</li><li>They are erased when the chat ends</li></ol></div>
+<div class="q"><p>3. Why can Sandra run AI on the isolated network?</p><ol><li>Because a small open model (SLM) runs entirely on the machine, sending nothing out</li><li>Because every LLM works without internet</li><li>Because the web chat caches its answers</li><li>Because the small model knows as much as the large one</li></ol></div>
+<div class="q"><p>4. Why is feeding 2 GB of firewall logs to a model so expensive?</p><ol><li>Because logs are binary files</li><li>Because logs are in English</li><li>Because the model has to download the log first</li><li>Because numbers, addresses and hashes become many tokens: about 1.5 characters per token, against 6 in plain text</li></ol></div>
+<div class="q"><p>5. The model got the count of 'a' in the hash wrong. Why?</p><ol><li>The hash does not fit in the context window</li><li>It sees pieces (tokens) like "acf", not single letters</li><li>The temperature was zero</li><li>Hashes are secret and it refuses</li></ol></div>
+<div class="q"><p>6. In the second call ("What is my name?"), the model did not know the name. Why?</p><ol><li>Each call is independent: it only sees the text sent in that call</li><li>Too much time passed between the calls</li><li>The name was deleted for privacy</li><li>The context window was full</li></ol></div>
+<div class="q"><p>7. With a 512-token window, "Sunday at 03:00" became "Friday, October 25th". What happened?</p><ol><li>The model decided to change the rule</li><li>Someone else edited the chat</li><li>The oldest messages were cut to make room, the rule went out, and the model completed with something likely</li><li>The model read another date on the internet</li></ol></div>
+<div class="q"><p>8. Debora wants the assistant to follow the project rules from start to finish. What does the lesson suggest?</p><ol><li>Repeat the rules in every message, in capitals</li><li>Write the rules only in the first prompt, in detail</li><li>Raise the temperature</li><li>Keep the rules in a project file that the tool puts at the top of the script every session</li></ol></div>
+<div class="q"><p>9. In the certificate task, what changed from the chat to the two agents?</p><ol><li>Nothing, all three ran the same command</li><li>The chat explained how to check; the terminal agent ran one command and found 12 days; the one that works alone now checks every Monday</li><li>The chat ran the command, and the agents only explained</li><li>Only the agent that works alone uses a language model</li></ol></div>
+<div class="q"><p>10. The model only writes text. Who ran openssl in the terminal?</p><ol><li>The model itself</li><li>The operating system, on its own</li><li>The harness (the terminal agent): the model wrote the request, the program ran it and sent back the output</li><li>The certificate's server</li></ol></div>
+</div>
+<h3>Answer key</h3>
+<table class="key"><tr><td class="n">1</td><td class="a">b</td><td>The model is a function: text in, text out. It computes the most likely next token, one at a time ("connection", 13%).</td></tr><tr><td class="n">2</td><td class="a">c</td><td>They are the parameters. Training sets them once, up to a cutoff date. After that it is like factory firmware: the text flows through, the numbers stay the same.</td></tr><tr><td class="n">3</td><td class="a">a</td><td>The 4-billion-parameter model runs locally, with zero outbound connections. In exchange, it knows less and makes more mistakes than a large LLM on someone else's server.</td></tr><tr><td class="n">4</td><td class="a">d</td><td>Everything is counted in tokens: the limit, the price and the time. In the lesson's log, 117 tokens per line; 2 GB is over 1 billion tokens.</td></tr><tr><td class="n">5</td><td class="a">b</td><td>The tokenizer cuts the hash into pieces. In 20 tries it was right 3 times, and the answer changed each time because of the temperature.</td></tr><tr><td class="n">6</td><td class="a">a</td><td>The call is stateless, like HTTP. A chat seems to remember because it re-sends the history: with it, the input went from 17 to 46 tokens and the answer was right.</td></tr><tr><td class="n">7</td><td class="a">c</td><td>The context window has a ceiling, and the first message to go was the rule. An invented answer said with confidence is called a hallucination.</td></tr><tr><td class="n">8</td><td class="a">d</td><td>That is what tools call memory (AGENTS.md): a plain text file that goes back to the top. The start of a chat can be cut or summarized.</td></tr><tr><td class="n">9</td><td class="a">b</td><td>Same task, three levels of autonomy. The more a system decides and acts on its own, the more agentic it is.</td></tr><tr><td class="n">10</td><td class="a">c</td><td>That is a tool call, which is why there were two trips to the model. Each trip carries the instructions and the tool descriptions: almost 150 thousand tokens for a question of about 20.</td></tr></table>
+<p class="foot">Lesson 1 of 6 · Rafael Freire · MIT license</p>
+</body></html>
