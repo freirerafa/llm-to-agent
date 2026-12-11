@@ -1,0 +1,6 @@
+{
+  "fw-edge-01.loopback.lab": {"A": "10.20.0.1"},
+  "core-sw-01.loopback.lab": {"A": "10.20.0.2"},
+  "vpn-gw.loopback.lab":     {"A": "10.20.0.10"},
+  "syslog.loopback.lab":     {"A": "10.20.1.5"}
+}

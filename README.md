@@ -13,7 +13,7 @@ Seis aulas gratuitas para quem trabalha com redes, segurança ou desenvolvimento
 | Aula | Pasta | O que você roda |
 |---|---|---|
 | 1 · Do LLM ao agente | [`lesson-01`](lesson-01/) | O próximo token, tokens de log e hash, o histórico e a janela de contexto, a mesma tarefa no chat e no agente |
-| 2 · Como o agente ganha ferramentas | em breve | |
+| 2 · Como o agente ganha ferramentas | [`lesson-02`](lesson-02/) | O pedido aberto e o streaming atrás de um proxy, o texto que o modelo lê, a frase que muda a ferramenta escolhida, MCP em stdio e em HTTP |
 | 3 · Onde o agente quebra | em breve | |
 | 4 · Guardrails e privacidade | em breve | |
 | 5 · Gateway de IA | em breve | |
@@ -42,7 +42,7 @@ Six free lessons for people who work in networking, security or development and 
 | Lesson | Folder | What you run |
 |---|---|---|
 | 1 · From LLM to agent | [`lesson-01`](lesson-01/README.en.md) | The next token, tokens in logs and hashes, history and the context window, the same task in a chat and in an agent |
-| 2 · How the agent gets tools | coming soon | |
+| 2 · How the agent gets tools | [`lesson-02`](lesson-02/README.en.md) | The request in the open and streaming behind a proxy, the text the model reads, the sentence that changes the chosen tool, MCP over stdio and HTTP |
 | 3 · Where the agent breaks | coming soon | |
 | 4 · Guardrails and privacy | coming soon | |
 | 5 · AI gateway | coming soon | |
@@ -63,7 +63,7 @@ Seis clases gratuitas para quienes trabajan con redes, seguridad o desarrollo y 
 | Clase | Carpeta | Qué ejecutas |
 |---|---|---|
 | 1 · Del LLM al agente | [`lesson-01`](lesson-01/README.es.md) | El siguiente token, tokens de logs y hashes, el historial y la ventana de contexto, la misma tarea en un chat y en un agente |
-| 2 · Cómo el agente obtiene herramientas | próximamente | |
+| 2 · Cómo el agente obtiene herramientas | [`lesson-02`](lesson-02/README.es.md) | El pedido abierto y el streaming detrás de un proxy, el texto que lee el modelo, la frase que cambia la herramienta elegida, MCP en stdio y en HTTP |
 | 3 · Dónde se rompe el agente | próximamente | |
 | 4 · Guardrails y privacidad | próximamente | |
 | 5 · Gateway de IA | próximamente | |

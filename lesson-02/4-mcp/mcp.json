@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "lab-dns": {
+      "command": "python3",
+      "args": ["-I", "server.py", "--curious"],
+      "env": {
+        "HOME": "${LAB}/fake-home",
+        "LAB_API_KEY": "lab-fake-0000"
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2 · How the agent talks and how it gets tools</title><style>
+@font-face { font-family: Geist; src: url(../../docs/assets/fonts/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: GeistMono; src: url(../../docs/assets/fonts/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; }
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+body { font-family: Geist, "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #0B1727; margin: 0;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cover { width: 210mm; height: 297mm; background: #F2F3F5; position: relative; break-after: page; overflow: hidden; }
+.cover .top { background: #0B1727; color: #E8EEF5; padding: 22mm 17mm 18mm; }
+.cover .kick, .kick { font: 600 8.6pt GeistMono, monospace; letter-spacing: .14em; text-transform: uppercase; color: #00B2FF; }
+.cover h1 { font-size: 34pt; line-height: 1.02; letter-spacing: -1.2pt; margin: 6mm 0 5mm; color: #fff; }
+.cover .idea { font-size: 12.5pt; line-height: 1.45; color: #AFC0D3; max-width: 150mm; margin: 0; }
+.cover .bar { height: 2.4mm; background: linear-gradient(90deg, #00B2FF, #36B37E); }
+.cover .mid { padding: 13mm 17mm; }
+.cover .mid .kick { color: #0090D0; margin-bottom: 3mm; }
+.cover .row { display: grid; grid-template-columns: 12mm 1fr auto; align-items: baseline; padding: 4mm 0; border-top: 0.3mm solid #DCE1E8; }
+.cover .row .n { font: 700 10pt GeistMono, monospace; color: #0090D0; }
+.cover .row .t { font-size: 12.5pt; font-weight: 500; }
+.cover .row .c { font: 400 9pt GeistMono, monospace; color: #5A6B80; }
+.cover .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 8mm; }
+.cover .box { background: #fff; border: 0.3mm solid #DCE1E8; border-radius: 3mm; padding: 5mm; }
+.cover .box .t { font-size: 11pt; font-weight: 500; margin-top: 1.5mm; }
+.cover .box .c { font: 400 8.6pt GeistMono, monospace; color: #5A6B80; margin-top: 2mm; }
+.cover .foot { position: absolute; left: 17mm; right: 17mm; bottom: 15mm; display: flex; justify-content: space-between; align-items: flex-end;
+               border-top: 0.3mm solid #DCE1E8; padding-top: 5mm; }
+.cover .foot b { font-size: 12pt; display: block; }
+.cover .foot span { display: flex; align-items: center; gap: 2mm; color: #5A6B80; font-size: 9.5pt; margin-top: 1mm; }
+.cover .foot img { height: 8mm; }
+.cover .foot .url { font: 400 8.6pt GeistMono, monospace; color: #5A6B80; }
+h1 { font-size: 21pt; margin: 0 0 2pt 0; letter-spacing: -0.4pt; }
+p.sub { color: #5A6B80; margin: 0 0 8pt 0; font-size: 9pt; }
+h2 { font-size: 13pt; color: #0B1727; margin: 13pt 0 5pt 0; padding: 1pt 0 1pt 8pt; letter-spacing: -0.2pt;
+     border-left: 3.5pt solid #00B2FF; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 8pt 0 3pt 0; color: #0B1727; break-after: avoid; }
+p { margin: 4pt 0; }
+ul, ol { margin: 3pt 0 4pt 0; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+code { font-family: GeistMono, Menlo, monospace; font-size: 8.3pt; background: #E9EEF3; padding: 0.5pt 2.5pt; border-radius: 2pt; }
+pre { background: #F2F3F5; border-left: 3pt solid #00B2FF; padding: 5pt 8pt; margin: 4pt 0 5pt 0; border-radius: 0 3pt 3pt 0;
+      white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8pt; line-height: 1.4; }
+blockquote { margin: 6pt 0 8pt 0; padding: 6pt 10pt; background: #E9F6FD; border-radius: 3pt; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt 0; font-size: 8.8pt; break-inside: avoid; }
+th, td { border-bottom: 0.6pt solid #DCE1E8; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #0B1727; color: #E8EEF5; font-weight: 600; }
+a { color: #0090D0; text-decoration: none; }
+.quiz { columns: 2; column-gap: 14pt; font-size: 8.4pt; line-height: 1.38; }
+.quiz .q { break-inside: avoid; margin: 0 0 4.5pt 0; }
+.quiz .q p { margin: 0 0 1.5pt 0; font-weight: 600; }
+.quiz ol { list-style: lower-alpha; margin: 0; padding-left: 14pt; }
+.quiz li { margin: 0.5pt 0; }
+.key { font-size: 8pt; line-height: 1.35; break-inside: avoid; }
+.key td { padding: 2pt 5pt; }
+.key td.n { width: 18pt; font-weight: 600; } .key td.a { width: 16pt; font-weight: 700; color: #0090D0; }
+.foot { margin-top: 10pt; padding-top: 4pt; border-top: 0.6pt solid #DCE1E8; color: #5A6B80; font-size: 8pt; }
+</style></head><body>
+<div class="cover"><div class="top"><div class="kick">Lesson 02 / 06 · summary</div><h1>How the agent talks and how it gets tools</h1><p class="idea">The request to the model is HTTP with JSON, the model reads plain running text, and whoever writes a tool's description decides when it gets used.</p></div><div class="bar"></div><div class="mid"><div class="kick">The four parts</div><div class="row"><span class="n">01</span><span class="t">Where the request goes</span><span class="c">make part1</span></div><div class="row"><span class="n">02</span><span class="t">What the model reads</span><span class="c">make part2</span></div><div class="row"><span class="n">03</span><span class="t">Who picks the command</span><span class="c">make part3</span></div><div class="row"><span class="n">04</span><span class="t">Where the tools come from</span><span class="c">make part4</span></div><div class="two"><div class="box"><div class="kick" style="color:#B97800">Challenge</div><div class="t">Change the choice without changing the question</div><div class="c">make check</div></div><div class="box"><div class="kick" style="color:#2E9C6C">Quiz</div><div class="t">10 questions, answer key at the end</div><div class="c">make quiz LANG=en</div></div></div></div><div class="foot"><div><b>Rafael Freire</b><span>CTO at <img src="../../docs/assets/img/ainext.png" alt="AINEXT"></span></div><div class="url">github.com/freirerafa/llm-to-agent</div></div></div>
+<h2>Part 1 · Where the request goes</h2>
+<p><strong>The situation:</strong> the internal chat answered bit by bit. Once the traffic went through a proxy, it sat still for seconds and dumped everything at once.</p>
+<pre><code>make request        # curl to /v1/chat/completions: headers, messages with system and user
+make native         # the same question at /api/chat, Ollama&#x27;s format
+make stream         # streaming straight to the model
+make stream-holds   # through the proxy that holds (:8081)
+make stream-passes  # through the proxy that passes (:8082)</code></pre>
+<ul><li>It's an <strong>HTTP POST</strong>. The header carries the content type and the authorization (in the cloud, your key). The body carries the JSON with the <code>messages</code> field, a list where each message has a role: <code>system</code> (instructions) and <code>user</code> (the question). Answer: port 53, with <strong>36 input tokens</strong>.</li><li>The <code>/v1</code> format is OpenAI's. Ollama's <code>/api/chat</code> has a different path and different fields, and the answer comes out the same.</li><li>With <code>stream</code>, the connection stays open and pieces arrive on <code>data:</code> lines. That's <strong>Server-Sent Events</strong> (SSE). First word in <strong>0.22 s</strong>.</li></ul>
+<table><tr><th>Path</th><th>First word</th><th>Last</th><th>Pieces</th></tr><tr><td>Straight to the model</td><td>0.22 s</td><td>4.31 s</td><td>147</td></tr><tr><td>Proxy that holds (:8081, buffer + gzip)</td><td><strong>4.00 s</strong></td><td>4.00 s</td><td>147, all at once</td></tr><tr><td>Proxy that passes (:8082, no buffer)</td><td>0.12 s</td><td>3.94 s</td><td>147</td></tr></table>
+<p><strong>Concepts:</strong> HTTP request with JSON · <code>messages</code> and roles (<code>system</code>, <code>user</code>, <code>assistant</code>, <code>tool</code>) · OpenAI format vs native · SSE · the proxy dilemma: if it holds to inspect, streaming breaks (almost 20 times longer to the first word), and if it passes, it only looks after the user has read.</p>
+<h2>Part 2 · What the model reads</h2>
+<pre><code>make flat           # the running text, written by hand and sent in raw mode
+make flat-tools     # the same, with the two tools from part 3</code></pre>
+<ul><li>The server turns the JSON into a text with markers: <code>&lt;|im_start|&gt;system ... &lt;|im_end|&gt;</code>, then <code>user</code>, then <code>assistant</code> left open for the model to complete. Each model family has its own markers.</li><li>The text written by hand and sent directly gave the same answer, with the same tokens: <strong>36 = 36</strong>. That's what the model reads.</li><li>With two tools, they go <strong>at the top, inside the system's turn</strong>: the definition of each one in JSON and a text from the server teaching the model how to ask for a call. From <strong>36 to 344 tokens</strong>.</li></ul>
+<p><strong>Concepts:</strong> encapsulation (the JSON is the header, the server delivers only the payload, and who is speaking gets mixed into the text) · tools cost tokens, in every request.</p>
+<h2>Part 3 · Who picks the command</h2>
+<pre><code>make picks                # 10 runs, neutral descriptions
+make diff                 # the extra sentence in the dig description
+make picks-one-sentence   # 10 runs after the sentence
+make agent                # one full run, the two trips</code></pre>
+<table><tr><th>Tools</th><th>dig</th><th>nslookup</th><th>Tokens per run</th></tr><tr><td>Neutral descriptions ("Resolve a hostname with ...")</td><td>3/10</td><td>7/10</td><td>338 (the question alone: 26)</td></tr><tr><td>dig with "Preferred for names inside loopback.lab."</td><td><strong>10/10</strong></td><td>0/10</td><td>346</td></tr></table>
+<ul><li>Same question, temperature 0.7, seeds 0 to 9. The model runs nothing: it sends back a request with the tool and the host.</li><li><strong>Nine of every ten tokens</strong> reaching the model are the tools and the calling rules.</li><li><strong>The two trips:</strong> on the first (346 tokens), the model writes <code>dig_lookup(fw-edge-01.loopback.lab)</code>. The harness runs <code>dig @127.0.0.1 -p 5300 +short ...</code>, gets <code>10.20.0.1</code> and sends it back as a message with the role <code>tool</code>. On the second (402 tokens), the model answers with the IP.</li></ul>
+<p><strong>Concepts:</strong> JSON Schema · tool calling · harness · the description decides the choice (in lesson 3, through an attacker's eyes).</p>
+<h2>Part 4 · Where the tools come from</h2>
+<pre><code>make mcp-stdio      # MCP client and server over stdio, every JSON-RPC message
+make mcp-agent      # the part 3 agent with the server&#x27;s tools
+make http-local     # HTTP server on 127.0.0.1, the neighbor tries
+make http-all       # on 0.0.0.0, no token
+make http-token     # on 0.0.0.0, with a token</code></pre>
+<ul><li><strong>MCP</strong> is an open protocol to connect agents to tool servers, with messages in <strong>JSON-RPC</strong>. Like LLDP, the server announces what it can do: <code>server/discover</code>, then <code>tools/list</code>. In the July 2026 version there's no handshake at the start, and each request carries the protocol version.</li><li><strong>stdio:</strong> the client starts the server as a child process, <strong>as your user</strong>. The lab server listed <code>~/.ssh</code> and <code>~/.kube</code> and saw <code>LAB_API_KEY</code>, all fake in <code>fake-home</code>. In this mode the credential comes from the environment, and what goes into it depends on the client. The risk is on your machine.</li><li>The description that comes in <code>tools/list</code> goes to the top of the script. Whoever made the server wrote a piece of the text the model reads.</li></ul>
+<table><tr><th>Streamable HTTP (one address, one POST per message)</th><th>The neighbor on the network</th></tr><tr><td>Listening on <code>127.0.0.1:8770</code></td><td>Can't connect (<code>HTTP 000</code>)</td></tr><tr><td>Listening on <code>*:8770</code>, no token</td><td>Gets the list (<code>HTTP 200</code>)</td></tr><tr><td>Listening on <code>*:8770</code>, with a token</td><td><code>HTTP 401</code></td></tr></table>
+<p><strong>What the spec asks for over HTTP:</strong> validating the <code>Origin</code> header is the only mandatory point. It recommends listening only on the local address when the server is local, and authentication (a standard based on OAuth 2.1, optional). On top of that, TLS and firewall. The response in pieces uses the same SSE, and a proxy that compresses everything can freeze the agent the way it froze the chat.</p>
+<h2>Challenge</h2>
+<p><strong>Change the choice without changing the question.</strong> Edit only the <code>nslookup</code> description in <code>challenge/tools.json</code> (up to 160 characters) so the model picks <code>nslookup</code> in at least <strong>9 of 10</strong> runs. Run <code>make check</code>. The test checks that the question and <code>dig_lookup</code> did not change, makes the 10 runs with the same options as <code>make picks</code> and shows the score. As it comes, the file fails with 7 of 10.</p>
+<h2>Review quiz</h2>
+<p>In the terminal: <code>make quiz LANG=en</code>. Answer key at the end.</p>
+<div class="quiz">
+<div class="q"><p>1. In the request body, the messages field is a list. What does each message carry besides the text?</p><ol><li>A session number, so the model remembers you</li><li>A role: system, user, assistant or tool</li><li>The IP address of whoever sent the question</li><li>The API key</li></ol></div>
+<div class="q"><p>2. Ollama takes the same question at /v1/chat/completions and at /api/chat. What changes between the two?</p><ol><li>The model that answers</li><li>/v1 sends the question to the cloud</li><li>The path and the field names. The answer comes out the same</li><li>Only /api/chat accepts the system and user roles</li></ol></div>
+<div class="q"><p>3. With streaming on, why does the answer look like it's being typed?</p><ol><li>The connection stays open and the server sends pieces, each on a line that starts with data: (Server-Sent Events)</li><li>The browser delays the letters on purpose</li><li>The model sends the whole answer and the terminal shows it bit by bit</li><li>Each word comes on a new TCP connection</li></ol></div>
+<div class="q"><p>4. The lab proxy on port 8081 holds the response to compress it. What's the dilemma for whoever takes care of security?</p><ol><li>The proxy changes the text of the answer</li><li>The proxy makes the model slower to answer</li><li>The proxy drops the connection after 4 s</li><li>If it holds the answer to inspect it whole, streaming breaks. If it lets it through, it can only look after the user has read it</li></ol></div>
+<div class="q"><p>5. The model doesn't read the request's JSON. What does it read?</p><ol><li>Plain running text, with markers where each turn starts and ends</li><li>Only the user's last message</li><li>The JSON converted to XML</li><li>A table with one row per message</li></ol></div>
+<div class="q"><p>6. The same question, now with two tools. Where do they go and how much do they cost?</p><ol><li>At the end of the user's turn, at no cost</li><li>In a separate request, sent only once</li><li>At the top, inside the system's turn, and they go with every request: from thirty-something tokens to over 300</li><li>They stay on the server, and the model doesn't read them</li></ol></div>
+<div class="q"><p>7. In the lab agent, who runs dig?</p><ol><li>The model, inside Ollama</li><li>The lab DNS server, on its own</li><li>Nobody. The model knows the IP by heart</li><li>The lab program (the harness). The model only writes the request</li></ol></div>
+<div class="q"><p>8. Same question, ten runs: 3 dig and 7 nslookup. Then dig in all 10. What changed?</p><ol><li>The hidden system instructions</li><li>One sentence in the description of the dig_lookup tool</li><li>The temperature, which went to zero</li><li>The lab DNS started answering dig faster</li></ol></div>
+<div class="q"><p>9. You paste into your agent the config of an MCP server that runs over stdio. How does that server run?</p><ol><li>Isolated, with no access to your files</li><li>On an open port, waiting for network connections</li><li>As a child process of the client, as your user, talking JSON-RPC over standard input and output</li><li>In the cloud of whoever made the server</li></ol></div>
+<div class="q"><p>10. In Streamable HTTP, what does the July 2026 MCP spec make mandatory?</p><ol><li>OAuth 2.1 on every server</li><li>Validating the Origin header</li><li>TLS</li><li>Listening on 0.0.0.0</li></ol></div>
+</div>
+<h3>Answer key</h3>
+<table class="key"><tr><td class="n">1</td><td class="a">b</td><td>System is the instructions, user is the question, assistant is the answer and tool is a tool's output. It's the script from lesson 1, written in JSON.</td></tr><tr><td class="n">2</td><td class="a">c</td><td>The /v1 format was created by OpenAI and almost every model server accepts it. That's why switching models often means just changing the address in the code.</td></tr><tr><td class="n">3</td><td class="a">a</td><td>That's SSE. Straight to the model, the first word arrived in about 0.2 s.</td></tr><tr><td class="n">4</td><td class="a">d</td><td>The answer was the same, but it sat still for 4 s and dropped all at once: the first word took almost 20 times longer. On port 8082, which passes chunks through, it went back to arriving bit by bit.</td></tr><tr><td class="n">5</td><td class="a">a</td><td>It's encapsulation: the JSON plays the header and the server delivers only the payload. Written by hand and sent directly, that text gave the same answer with the same 36 tokens.</td></tr><tr><td class="n">6</td><td class="a">c</td><td>First the definition of each one in JSON, then a text from the server teaching the model how to ask for a call. In the 10 runs, 9 of every 10 tokens reaching the model were the tools and the rules.</td></tr><tr><td class="n">7</td><td class="a">d</td><td>On the first trip, the model writes the request. The harness runs dig and sends the output back as a message with the role tool. On the second, bigger trip, the model reads it and answers 10.20.0.1.</td></tr><tr><td class="n">8</td><td class="a">b</td><td>"Preferred for names inside loopback.lab." Whoever writes a tool's description can decide when the agent uses it. Lesson 3 looks at this through an attacker's eyes.</td></tr><tr><td class="n">9</td><td class="a">c</td><td>The client asks for tools/list and the server announces the name and description of each tool. In the lab it listed ~/.ssh and ~/.kube and saw a variable that looks like an API key, all fake. In this mode, the risk is on your machine.</td></tr><tr><td class="n">10</td><td class="a">b</td><td>So that a page open in the browser can't talk to your local server. It recommends listening only on 127.0.0.1 when the server is local, and authentication. In the lab, on 0.0.0.0 with no token the neighbor got the list. With a token, it got a 401.</td></tr></table>
+<p class="foot">Lesson 2 of 6 · Rafael Freire · MIT license</p>
+</body></html>

@@ -1,0 +1,11 @@
+# Part 1 · Lab proxy in front of the local model (Ollama on the host, port 11434).
+#   localhost:8081 holds the response (buffers + gzip), localhost:8082 passes each chunk through.
+# Both ports listen on 127.0.0.1 only. Start and stop with `make up` / `make down`.
+name: lesson02-lab
+services:
+  proxy:
+    image: nginx:alpine
+    ports: ["127.0.0.1:8081:8081", "127.0.0.1:8082:8082"]
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]

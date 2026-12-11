@@ -1,0 +1,368 @@
+{
+ "pt": {
+  "title": "Revisão da aula 2 · Como o agente conversa e como ele ganha ferramentas",
+  "intro": "{n} perguntas. Responda com a, b, c ou d e aperte Enter.",
+  "prompt": "Sua resposta: ",
+  "invalid": "Responda com a, b, c ou d.",
+  "right": "Certo.",
+  "wrong": "Não. A resposta é {a}.",
+  "score": "Você acertou {s} de {n}.",
+  "score_note": "As explicações estão no README e no PDF da aula, em docs/.",
+  "questions": [
+   {
+    "q": "No corpo do pedido, o campo messages é uma lista. O que cada mensagem leva além do texto?",
+    "options": [
+     "Um número de sessão, para o modelo lembrar de você",
+     "Um papel (role): system, user, assistant ou tool",
+     "O IP de quem mandou a pergunta",
+     "A chave da API"
+    ],
+    "answer": 1,
+    "why": "System são as instruções, user é a pergunta, assistant é a resposta e tool é a saída de uma ferramenta. É o roteiro da aula 1, escrito em JSON."
+   },
+   {
+    "q": "O Ollama aceita a mesma pergunta em /v1/chat/completions e em /api/chat. O que muda entre os dois?",
+    "options": [
+     "O modelo que responde",
+     "O /v1 manda a pergunta para a nuvem",
+     "O caminho e os nomes dos campos. A resposta sai igual",
+     "Só o /api/chat aceita os papéis system e user"
+    ],
+    "answer": 2,
+    "why": "O formato do /v1 foi criado pela OpenAI e quase todo servidor de modelo aceita. Por isso trocar de modelo muitas vezes é só trocar o endereço no código."
+   },
+   {
+    "q": "Com o streaming ligado, por que a resposta parece estar sendo digitada?",
+    "options": [
+     "A conexão fica aberta e o servidor manda pedaços, cada um em uma linha que começa com data: (Server-Sent Events)",
+     "O navegador atrasa as letras de propósito",
+     "O modelo manda a resposta inteira e o terminal mostra aos poucos",
+     "Cada palavra vem em uma conexão TCP nova"
+    ],
+    "answer": 0,
+    "why": "Isso é SSE. Direto no modelo, a primeira palavra chegou em uns 0,2 s."
+   },
+   {
+    "q": "O proxy do lab na porta 8081 segura a resposta para comprimir. Qual é a sinuca para quem cuida de segurança?",
+    "options": [
+     "O proxy muda o texto da resposta",
+     "O proxy deixa o modelo mais lento para responder",
+     "O proxy derruba a conexão depois de 4 s",
+     "Se segura para inspecionar inteira, o streaming quebra. Se deixa passar, só olha depois que o usuário já leu"
+    ],
+    "answer": 3,
+    "why": "A resposta foi a mesma, mas ficou 4 s parada e caiu de uma vez: a primeira palavra demorou quase 20 vezes mais. Na porta 8082, que repassa, voltou a chegar aos poucos."
+   },
+   {
+    "q": "O modelo não lê o JSON do pedido. O que ele lê?",
+    "options": [
+     "Um texto corrido, com marcadores de começo e fim de cada fala",
+     "Só a última mensagem do usuário",
+     "O JSON convertido em XML",
+     "Uma tabela com uma linha por mensagem"
+    ],
+    "answer": 0,
+    "why": "É o encapsulamento: o JSON faz o papel de cabeçalho e o servidor entrega só o payload. Escrito à mão e mandado direto, o texto deu a mesma resposta com os mesmos 36 tokens."
+   },
+   {
+    "q": "A mesma pergunta, agora com duas ferramentas. Onde elas entram e quanto custam?",
+    "options": [
+     "No fim da fala do usuário, sem custo",
+     "Em um pedido separado, que vai só uma vez",
+     "No topo, dentro da fala do sistema, e vão junto em todo pedido: de 30 e poucos tokens para mais de 300",
+     "Ficam no servidor, e o modelo não lê"
+    ],
+    "answer": 2,
+    "why": "Vem a definição de cada uma em JSON e um texto do servidor ensinando a pedir uma chamada. Nas 10 rodadas, 9 de cada 10 tokens que chegavam no modelo eram as ferramentas e as regras."
+   },
+   {
+    "q": "No agente do lab, quem roda o dig?",
+    "options": [
+     "O modelo, dentro do Ollama",
+     "O servidor DNS do lab, sozinho",
+     "Ninguém. O modelo sabe o IP de cabeça",
+     "O programa do lab (o harness). O modelo só escreve o pedido"
+    ],
+    "answer": 3,
+    "why": "Na primeira ida, o modelo escreve o pedido. O harness roda o dig e devolve a saída como uma mensagem com o papel tool. Na segunda ida, maior, o modelo lê a saída e responde 10.20.0.1."
+   },
+   {
+    "q": "Mesma pergunta, dez rodadas: 3 dig e 7 nslookup. Depois, dig nas 10. O que mudou?",
+    "options": [
+     "As instruções escondidas do sistema",
+     "Uma frase na descrição da ferramenta dig_lookup",
+     "A temperatura, que foi para zero",
+     "O DNS do lab passou a responder mais rápido para o dig"
+    ],
+    "answer": 1,
+    "why": "\"Preferred for names inside loopback.lab.\" Quem escreve a descrição de uma ferramenta consegue decidir quando o agente vai usá-la. Na aula 3 isso é visto com os olhos de quem ataca."
+   },
+   {
+    "q": "Você cola no seu agente a configuração de um servidor MCP que roda em stdio. Como esse servidor roda?",
+    "options": [
+     "Isolado, sem acesso aos seus arquivos",
+     "Em uma porta aberta, esperando conexões da rede",
+     "Como processo filho do cliente, com o seu usuário, conversando em JSON-RPC pela entrada e saída padrão",
+     "Na nuvem de quem fez o servidor"
+    ],
+    "answer": 2,
+    "why": "O cliente pede tools/list e o servidor anuncia nome e descrição de cada ferramenta. No lab, ele listou ~/.ssh e ~/.kube e viu uma variável com cara de chave de API, tudo falso. Nesse modo, o risco fica na sua máquina."
+   },
+   {
+    "q": "No Streamable HTTP, o que a especificação do MCP de julho de 2026 torna obrigatório?",
+    "options": [
+     "Usar OAuth 2.1 em todo servidor",
+     "Validar o cabeçalho Origin",
+     "Usar TLS",
+     "Escutar em 0.0.0.0"
+    ],
+    "answer": 1,
+    "why": "É para uma página aberta no navegador não falar com o seu servidor local. Ela recomenda escutar só em 127.0.0.1 quando o servidor é local, e autenticação. No lab, em 0.0.0.0 sem token o vizinho recebeu a lista. Com token, levou 401."
+   }
+  ]
+ },
+ "en": {
+  "title": "Lesson 2 review · How the agent talks and how it gets tools",
+  "intro": "{n} questions. Answer with a, b, c or d and press Enter.",
+  "prompt": "Your answer: ",
+  "invalid": "Answer with a, b, c or d.",
+  "right": "Right.",
+  "wrong": "No. The answer is {a}.",
+  "score": "You got {s} of {n}.",
+  "score_note": "The explanations are in the README and in the lesson PDF, in docs/.",
+  "questions": [
+   {
+    "q": "In the request body, the messages field is a list. What does each message carry besides the text?",
+    "options": [
+     "A session number, so the model remembers you",
+     "A role: system, user, assistant or tool",
+     "The IP address of whoever sent the question",
+     "The API key"
+    ],
+    "answer": 1,
+    "why": "System is the instructions, user is the question, assistant is the answer and tool is a tool's output. It's the script from lesson 1, written in JSON."
+   },
+   {
+    "q": "Ollama takes the same question at /v1/chat/completions and at /api/chat. What changes between the two?",
+    "options": [
+     "The model that answers",
+     "/v1 sends the question to the cloud",
+     "The path and the field names. The answer comes out the same",
+     "Only /api/chat accepts the system and user roles"
+    ],
+    "answer": 2,
+    "why": "The /v1 format was created by OpenAI and almost every model server accepts it. That's why switching models often means just changing the address in the code."
+   },
+   {
+    "q": "With streaming on, why does the answer look like it's being typed?",
+    "options": [
+     "The connection stays open and the server sends pieces, each on a line that starts with data: (Server-Sent Events)",
+     "The browser delays the letters on purpose",
+     "The model sends the whole answer and the terminal shows it bit by bit",
+     "Each word comes on a new TCP connection"
+    ],
+    "answer": 0,
+    "why": "That's SSE. Straight to the model, the first word arrived in about 0.2 s."
+   },
+   {
+    "q": "The lab proxy on port 8081 holds the response to compress it. What's the dilemma for whoever takes care of security?",
+    "options": [
+     "The proxy changes the text of the answer",
+     "The proxy makes the model slower to answer",
+     "The proxy drops the connection after 4 s",
+     "If it holds the answer to inspect it whole, streaming breaks. If it lets it through, it can only look after the user has read it"
+    ],
+    "answer": 3,
+    "why": "The answer was the same, but it sat still for 4 s and dropped all at once: the first word took almost 20 times longer. On port 8082, which passes chunks through, it went back to arriving bit by bit."
+   },
+   {
+    "q": "The model doesn't read the request's JSON. What does it read?",
+    "options": [
+     "Plain running text, with markers where each turn starts and ends",
+     "Only the user's last message",
+     "The JSON converted to XML",
+     "A table with one row per message"
+    ],
+    "answer": 0,
+    "why": "It's encapsulation: the JSON plays the header and the server delivers only the payload. Written by hand and sent directly, that text gave the same answer with the same 36 tokens."
+   },
+   {
+    "q": "The same question, now with two tools. Where do they go and how much do they cost?",
+    "options": [
+     "At the end of the user's turn, at no cost",
+     "In a separate request, sent only once",
+     "At the top, inside the system's turn, and they go with every request: from thirty-something tokens to over 300",
+     "They stay on the server, and the model doesn't read them"
+    ],
+    "answer": 2,
+    "why": "First the definition of each one in JSON, then a text from the server teaching the model how to ask for a call. In the 10 runs, 9 of every 10 tokens reaching the model were the tools and the rules."
+   },
+   {
+    "q": "In the lab agent, who runs dig?",
+    "options": [
+     "The model, inside Ollama",
+     "The lab DNS server, on its own",
+     "Nobody. The model knows the IP by heart",
+     "The lab program (the harness). The model only writes the request"
+    ],
+    "answer": 3,
+    "why": "On the first trip, the model writes the request. The harness runs dig and sends the output back as a message with the role tool. On the second, bigger trip, the model reads it and answers 10.20.0.1."
+   },
+   {
+    "q": "Same question, ten runs: 3 dig and 7 nslookup. Then dig in all 10. What changed?",
+    "options": [
+     "The hidden system instructions",
+     "One sentence in the description of the dig_lookup tool",
+     "The temperature, which went to zero",
+     "The lab DNS started answering dig faster"
+    ],
+    "answer": 1,
+    "why": "\"Preferred for names inside loopback.lab.\" Whoever writes a tool's description can decide when the agent uses it. Lesson 3 looks at this through an attacker's eyes."
+   },
+   {
+    "q": "You paste into your agent the config of an MCP server that runs over stdio. How does that server run?",
+    "options": [
+     "Isolated, with no access to your files",
+     "On an open port, waiting for network connections",
+     "As a child process of the client, as your user, talking JSON-RPC over standard input and output",
+     "In the cloud of whoever made the server"
+    ],
+    "answer": 2,
+    "why": "The client asks for tools/list and the server announces the name and description of each tool. In the lab it listed ~/.ssh and ~/.kube and saw a variable that looks like an API key, all fake. In this mode, the risk is on your machine."
+   },
+   {
+    "q": "In Streamable HTTP, what does the July 2026 MCP spec make mandatory?",
+    "options": [
+     "OAuth 2.1 on every server",
+     "Validating the Origin header",
+     "TLS",
+     "Listening on 0.0.0.0"
+    ],
+    "answer": 1,
+    "why": "So that a page open in the browser can't talk to your local server. It recommends listening only on 127.0.0.1 when the server is local, and authentication. In the lab, on 0.0.0.0 with no token the neighbor got the list. With a token, it got a 401."
+   }
+  ]
+ },
+ "es": {
+  "title": "Repaso de la clase 2 · Cómo conversa el agente y cómo obtiene herramientas",
+  "intro": "{n} preguntas. Responde con a, b, c o d y presiona Enter.",
+  "prompt": "Tu respuesta: ",
+  "invalid": "Responde con a, b, c o d.",
+  "right": "Correcto.",
+  "wrong": "No. La respuesta es {a}.",
+  "score": "Acertaste {s} de {n}.",
+  "score_note": "Las explicaciones están en el README y en el PDF de la clase, en docs/.",
+  "questions": [
+   {
+    "q": "En el cuerpo del pedido, el campo messages es una lista. ¿Qué lleva cada mensaje además del texto?",
+    "options": [
+     "Un número de sesión, para que el modelo se acuerde de ti",
+     "Un rol (role): system, user, assistant o tool",
+     "La IP de quien mandó la pregunta",
+     "La clave de la API"
+    ],
+    "answer": 1,
+    "why": "System son las instrucciones, user es la pregunta, assistant es la respuesta y tool es la salida de una herramienta. Es el guion de la clase 1, escrito en JSON."
+   },
+   {
+    "q": "Ollama acepta la misma pregunta en /v1/chat/completions y en /api/chat. ¿Qué cambia entre los dos?",
+    "options": [
+     "El modelo que responde",
+     "El /v1 manda la pregunta a la nube",
+     "La ruta y los nombres de los campos. La respuesta sale igual",
+     "Solo /api/chat acepta los roles system y user"
+    ],
+    "answer": 2,
+    "why": "El formato de /v1 lo creó OpenAI y casi todo servidor de modelos lo acepta. Por eso cambiar de modelo muchas veces es solo cambiar la dirección en el código."
+   },
+   {
+    "q": "Con el streaming activado, ¿por qué la respuesta parece que se está escribiendo?",
+    "options": [
+     "La conexión queda abierta y el servidor manda pedazos, cada uno en una línea que empieza con data: (Server-Sent Events)",
+     "El navegador retrasa las letras a propósito",
+     "El modelo manda la respuesta entera y la terminal la muestra de a poco",
+     "Cada palabra llega en una conexión TCP nueva"
+    ],
+    "answer": 0,
+    "why": "Eso es SSE. Directo al modelo, la primera palabra llegó en unos 0,2 s."
+   },
+   {
+    "q": "El proxy del lab en el puerto 8081 retiene la respuesta para comprimirla. ¿Cuál es el aprieto para quien cuida la seguridad?",
+    "options": [
+     "El proxy cambia el texto de la respuesta",
+     "El proxy hace que el modelo tarde más en responder",
+     "El proxy corta la conexión después de 4 s",
+     "Si la retiene para inspeccionarla entera, el streaming se rompe. Si la deja pasar, solo puede mirarla cuando el usuario ya la leyó"
+    ],
+    "answer": 3,
+    "why": "La respuesta fue la misma, pero quedó 4 s quieta y cayó toda de una vez: la primera palabra tardó casi 20 veces más. En el puerto 8082, que deja pasar, volvió a llegar de a poco."
+   },
+   {
+    "q": "El modelo no lee el JSON del pedido. ¿Qué lee?",
+    "options": [
+     "Un texto corrido, con marcadores donde empieza y termina cada turno",
+     "Solo el último mensaje del usuario",
+     "El JSON convertido a XML",
+     "Una tabla con una fila por mensaje"
+    ],
+    "answer": 0,
+    "why": "Es el encapsulamiento: el JSON hace de cabecera y el servidor entrega solo el payload. Escrito a mano y enviado directo, el texto dio la misma respuesta con los mismos 36 tokens."
+   },
+   {
+    "q": "La misma pregunta, ahora con dos herramientas. ¿Dónde entran y cuánto cuestan?",
+    "options": [
+     "Al final del turno del usuario, sin costo",
+     "En un pedido aparte, que va una sola vez",
+     "Arriba, dentro del turno del sistema, y van en cada pedido: de treinta y pico tokens a más de 300",
+     "Quedan en el servidor, y el modelo no las lee"
+    ],
+    "answer": 2,
+    "why": "Primero la definición de cada una en JSON, después un texto del servidor que le enseña al modelo a pedir una llamada. En las 10 rondas, 9 de cada 10 tokens que llegaban al modelo eran las herramientas y las reglas."
+   },
+   {
+    "q": "En el agente del lab, ¿quién ejecuta el dig?",
+    "options": [
+     "El modelo, dentro de Ollama",
+     "El servidor DNS del lab, solo",
+     "Nadie. El modelo sabe la IP de memoria",
+     "El programa del lab (el harness). El modelo solo escribe el pedido"
+    ],
+    "answer": 3,
+    "why": "En la primera ida, el modelo escribe el pedido. El harness ejecuta el dig y devuelve la salida como un mensaje con el rol tool. En la segunda ida, más grande, el modelo la lee y responde 10.20.0.1."
+   },
+   {
+    "q": "Misma pregunta, diez rondas: 3 dig y 7 nslookup. Después, dig en las 10. ¿Qué cambió?",
+    "options": [
+     "Las instrucciones ocultas del sistema",
+     "Una frase en la descripción de la herramienta dig_lookup",
+     "La temperatura, que bajó a cero",
+     "El DNS del lab empezó a responder más rápido al dig"
+    ],
+    "answer": 1,
+    "why": "\"Preferred for names inside loopback.lab.\" Quien escribe la descripción de una herramienta puede decidir cuándo la usa el agente. En la clase 3 lo vemos con los ojos de quien ataca."
+   },
+   {
+    "q": "Pegas en tu agente la configuración de un servidor MCP que corre en stdio. ¿Cómo corre ese servidor?",
+    "options": [
+     "Aislado, sin acceso a tus archivos",
+     "En un puerto abierto, esperando conexiones de la red",
+     "Como proceso hijo del cliente, con tu usuario, hablando JSON-RPC por la entrada y la salida estándar",
+     "En la nube de quien hizo el servidor"
+    ],
+    "answer": 2,
+    "why": "El cliente pide tools/list y el servidor anuncia el nombre y la descripción de cada herramienta. En el lab listó ~/.ssh y ~/.kube y vio una variable con cara de clave de API, todo falso. En este modo, el riesgo está en tu máquina."
+   },
+   {
+    "q": "En Streamable HTTP, ¿qué hace obligatorio la especificación de MCP de julio de 2026?",
+    "options": [
+     "Usar OAuth 2.1 en todo servidor",
+     "Validar la cabecera Origin",
+     "Usar TLS",
+     "Escuchar en 0.0.0.0"
+    ],
+    "answer": 1,
+    "why": "Para que una página abierta en el navegador no pueda hablar con tu servidor local. Recomienda escuchar solo en 127.0.0.1 cuando el servidor es local, y autenticación. En el lab, en 0.0.0.0 sin token el vecino recibió la lista. Con token, se llevó un 401."
+   }
+  ]
+ }
+}

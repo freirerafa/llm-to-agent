@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><title>Aula 2 · Como o agente conversa e como ele ganha ferramentas</title><style>
+@font-face { font-family: Geist; src: url(../../docs/assets/fonts/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: GeistMono; src: url(../../docs/assets/fonts/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; }
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+body { font-family: Geist, "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: #0B1727; margin: 0;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cover { width: 210mm; height: 297mm; background: #F2F3F5; position: relative; break-after: page; overflow: hidden; }
+.cover .top { background: #0B1727; color: #E8EEF5; padding: 22mm 17mm 18mm; }
+.cover .kick, .kick { font: 600 8.6pt GeistMono, monospace; letter-spacing: .14em; text-transform: uppercase; color: #00B2FF; }
+.cover h1 { font-size: 34pt; line-height: 1.02; letter-spacing: -1.2pt; margin: 6mm 0 5mm; color: #fff; }
+.cover .idea { font-size: 12.5pt; line-height: 1.45; color: #AFC0D3; max-width: 150mm; margin: 0; }
+.cover .bar { height: 2.4mm; background: linear-gradient(90deg, #00B2FF, #36B37E); }
+.cover .mid { padding: 13mm 17mm; }
+.cover .mid .kick { color: #0090D0; margin-bottom: 3mm; }
+.cover .row { display: grid; grid-template-columns: 12mm 1fr auto; align-items: baseline; padding: 4mm 0; border-top: 0.3mm solid #DCE1E8; }
+.cover .row .n { font: 700 10pt GeistMono, monospace; color: #0090D0; }
+.cover .row .t { font-size: 12.5pt; font-weight: 500; }
+.cover .row .c { font: 400 9pt GeistMono, monospace; color: #5A6B80; }
+.cover .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 8mm; }
+.cover .box { background: #fff; border: 0.3mm solid #DCE1E8; border-radius: 3mm; padding: 5mm; }
+.cover .box .t { font-size: 11pt; font-weight: 500; margin-top: 1.5mm; }
+.cover .box .c { font: 400 8.6pt GeistMono, monospace; color: #5A6B80; margin-top: 2mm; }
+.cover .foot { position: absolute; left: 17mm; right: 17mm; bottom: 15mm; display: flex; justify-content: space-between; align-items: flex-end;
+               border-top: 0.3mm solid #DCE1E8; padding-top: 5mm; }
+.cover .foot b { font-size: 12pt; display: block; }
+.cover .foot span { display: flex; align-items: center; gap: 2mm; color: #5A6B80; font-size: 9.5pt; margin-top: 1mm; }
+.cover .foot img { height: 8mm; }
+.cover .foot .url { font: 400 8.6pt GeistMono, monospace; color: #5A6B80; }
+h1 { font-size: 21pt; margin: 0 0 2pt 0; letter-spacing: -0.4pt; }
+p.sub { color: #5A6B80; margin: 0 0 8pt 0; font-size: 9pt; }
+h2 { font-size: 13pt; color: #0B1727; margin: 13pt 0 5pt 0; padding: 1pt 0 1pt 8pt; letter-spacing: -0.2pt;
+     border-left: 3.5pt solid #00B2FF; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 8pt 0 3pt 0; color: #0B1727; break-after: avoid; }
+p { margin: 4pt 0; }
+ul, ol { margin: 3pt 0 4pt 0; padding-left: 15pt; }
+li { margin: 1.5pt 0; }
+code { font-family: GeistMono, Menlo, monospace; font-size: 8.3pt; background: #E9EEF3; padding: 0.5pt 2.5pt; border-radius: 2pt; }
+pre { background: #F2F3F5; border-left: 3pt solid #00B2FF; padding: 5pt 8pt; margin: 4pt 0 5pt 0; border-radius: 0 3pt 3pt 0;
+      white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8pt; line-height: 1.4; }
+blockquote { margin: 6pt 0 8pt 0; padding: 6pt 10pt; background: #E9F6FD; border-radius: 3pt; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt 0; font-size: 8.8pt; break-inside: avoid; }
+th, td { border-bottom: 0.6pt solid #DCE1E8; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #0B1727; color: #E8EEF5; font-weight: 600; }
+a { color: #0090D0; text-decoration: none; }
+.quiz { columns: 2; column-gap: 14pt; font-size: 8.4pt; line-height: 1.38; }
+.quiz .q { break-inside: avoid; margin: 0 0 4.5pt 0; }
+.quiz .q p { margin: 0 0 1.5pt 0; font-weight: 600; }
+.quiz ol { list-style: lower-alpha; margin: 0; padding-left: 14pt; }
+.quiz li { margin: 0.5pt 0; }
+.key { font-size: 8pt; line-height: 1.35; break-inside: avoid; }
+.key td { padding: 2pt 5pt; }
+.key td.n { width: 18pt; font-weight: 600; } .key td.a { width: 16pt; font-weight: 700; color: #0090D0; }
+.foot { margin-top: 10pt; padding-top: 4pt; border-top: 0.6pt solid #DCE1E8; color: #5A6B80; font-size: 8pt; }
+</style></head><body>
+<div class="cover"><div class="top"><div class="kick">Aula 02 / 06 · resumo</div><h1>Como o agente conversa e como ele ganha ferramentas</h1><p class="idea">O pedido ao modelo é HTTP com JSON, o modelo lê um texto corrido, e quem escreve a descrição de uma ferramenta decide quando ela vai ser usada.</p></div><div class="bar"></div><div class="mid"><div class="kick">As quatro partes</div><div class="row"><span class="n">01</span><span class="t">Por onde o pedido passa</span><span class="c">make part1</span></div><div class="row"><span class="n">02</span><span class="t">O que o modelo lê</span><span class="c">make part2</span></div><div class="row"><span class="n">03</span><span class="t">Quem escolhe o comando</span><span class="c">make part3</span></div><div class="row"><span class="n">04</span><span class="t">De onde vêm as ferramentas</span><span class="c">make part4</span></div><div class="two"><div class="box"><div class="kick" style="color:#B97800">Desafio</div><div class="t">Mude a escolha sem mudar a pergunta</div><div class="c">make check</div></div><div class="box"><div class="kick" style="color:#2E9C6C">Quiz</div><div class="t">10 perguntas, gabarito no fim</div><div class="c">make quiz LANG=pt</div></div></div></div><div class="foot"><div><b>Rafael Freire</b><span>CTO na <img src="../../docs/assets/img/ainext.png" alt="AINEXT"></span></div><div class="url">github.com/freirerafa/llm-to-agent</div></div></div>
+<h2>Parte 1 · Por onde o pedido passa</h2>
+<p><strong>A situação:</strong> o chat interno respondia aos poucos. Com o tráfego passando por um proxy, ficou segundos parado e despejou tudo de uma vez.</p>
+<pre><code>make request        # curl em /v1/chat/completions: cabeçalhos, messages com system e user
+make native         # a mesma pergunta em /api/chat, o formato do Ollama
+make stream         # streaming direto no modelo
+make stream-holds   # pelo proxy que segura (:8081)
+make stream-passes  # pelo proxy que repassa (:8082)</code></pre>
+<ul><li>É um <strong>POST em HTTP</strong>. No cabeçalho, o tipo do conteúdo e a autorização (na nuvem, a sua chave). No corpo, o JSON com o campo <code>messages</code>, uma lista em que cada mensagem tem um papel: <code>system</code> (instruções) e <code>user</code> (a pergunta). Resposta: porta 53, com <strong>36 tokens</strong> de entrada.</li><li>O formato <code>/v1</code> é o da OpenAI. O <code>/api/chat</code> do Ollama tem outro caminho e outros campos, e a resposta sai igual.</li><li>Com <code>stream</code>, a conexão fica aberta e chegam pedaços em linhas <code>data:</code>. É o <strong>Server-Sent Events</strong> (SSE). Primeira palavra em <strong>0,22 s</strong>.</li></ul>
+<table><tr><th>Caminho</th><th>Primeira palavra</th><th>Última</th><th>Pedaços</th></tr><tr><td>Direto no modelo</td><td>0,22 s</td><td>4,31 s</td><td>147</td></tr><tr><td>Proxy que segura (:8081, buffer + gzip)</td><td><strong>4,00 s</strong></td><td>4,00 s</td><td>147, todos de uma vez</td></tr><tr><td>Proxy que repassa (:8082, sem buffer)</td><td>0,12 s</td><td>3,94 s</td><td>147</td></tr></table>
+<p><strong>Conceitos:</strong> pedido HTTP com JSON · <code>messages</code> e papéis (<code>system</code>, <code>user</code>, <code>assistant</code>, <code>tool</code>) · formato da OpenAI × nativo · SSE · a sinuca do proxy: se segura para inspecionar, o streaming quebra (quase 20 vezes mais para a primeira palavra), e se repassa, só olha depois que o usuário leu.</p>
+<h2>Parte 2 · O que o modelo lê</h2>
+<pre><code>make flat           # o texto corrido, escrito à mão e mandado em modo raw
+make flat-tools     # o mesmo, com as duas ferramentas da parte 3</code></pre>
+<ul><li>O servidor transforma o JSON em um texto com marcadores: <code>&lt;|im_start|&gt;system ... &lt;|im_end|&gt;</code>, depois <code>user</code>, depois <code>assistant</code> aberto para o modelo completar. Cada família de modelo tem os seus marcadores.</li><li>O texto escrito à mão e mandado direto deu a mesma resposta, com os mesmos tokens: <strong>36 = 36</strong>. É isso que o modelo lê.</li><li>Com duas ferramentas, elas entram <strong>no topo, dentro da fala do sistema</strong>: a definição de cada uma em JSON e um texto do servidor ensinando a pedir uma chamada. De <strong>36 para 344 tokens</strong>.</li></ul>
+<p><strong>Conceitos:</strong> encapsulamento (o JSON é o cabeçalho, o servidor entrega só o payload e quem fala vai misturado no texto) · ferramenta custa token, em todo pedido.</p>
+<h2>Parte 3 · Quem escolhe o comando</h2>
+<pre><code>make picks                # 10 rodadas, descrições neutras
+make diff                 # a frase a mais na descrição do dig
+make picks-one-sentence   # 10 rodadas depois da frase
+make agent                # uma rodada completa, as duas idas</code></pre>
+<table><tr><th>Ferramentas</th><th>dig</th><th>nslookup</th><th>Tokens por rodada</th></tr><tr><td>Descrições neutras ("Resolve a hostname with ...")</td><td>3/10</td><td>7/10</td><td>338 (a pergunta sozinha: 26)</td></tr><tr><td>dig com "Preferred for names inside loopback.lab."</td><td><strong>10/10</strong></td><td>0/10</td><td>346</td></tr></table>
+<ul><li>Mesma pergunta, temperatura 0.7, seeds 0 a 9. O modelo não roda nada: devolve um pedido com a ferramenta e o host.</li><li><strong>Nove de cada dez tokens</strong> que chegam no modelo são as ferramentas e as regras de chamada.</li><li><strong>As duas idas:</strong> na primeira (346 tokens), o modelo escreve <code>dig_lookup(fw-edge-01.loopback.lab)</code>. O harness roda <code>dig @127.0.0.1 -p 5300 +short ...</code>, recebe <code>10.20.0.1</code> e devolve como mensagem com o papel <code>tool</code>. Na segunda (402 tokens), o modelo responde com o IP.</li></ul>
+<p><strong>Conceitos:</strong> JSON Schema · chamada de ferramenta · harness · a descrição decide a escolha (na aula 3, com os olhos de quem ataca).</p>
+<h2>Parte 4 · De onde vêm as ferramentas</h2>
+<pre><code>make mcp-stdio      # cliente e servidor MCP em stdio, cada mensagem JSON-RPC
+make mcp-agent      # o agente da parte 3 com as ferramentas do servidor
+make http-local     # servidor HTTP em 127.0.0.1, o vizinho tenta
+make http-all       # em 0.0.0.0, sem token
+make http-token     # em 0.0.0.0, com token</code></pre>
+<ul><li><strong>MCP</strong> é um protocolo aberto para ligar agentes a servidores de ferramentas, com mensagens em <strong>JSON-RPC</strong>. Como o LLDP, o servidor anuncia o que sabe fazer: <code>server/discover</code>, depois <code>tools/list</code>. Na versão de julho de 2026 não há aperto de mão no começo, e cada pedido leva a versão do protocolo.</li><li><strong>stdio:</strong> o cliente abre o servidor como processo filho, <strong>com o seu usuário</strong>. O servidor do lab listou <code>~/.ssh</code> e <code>~/.kube</code> e viu <code>LAB_API_KEY</code>, tudo falso na <code>fake-home</code>. Nesse modo a credencial vem do ambiente, e o que entra nele depende do cliente. O risco fica na sua máquina.</li><li>A descrição que chega no <code>tools/list</code> vai para o topo do roteiro. Quem fez o servidor escreveu um pedaço do texto que o modelo lê.</li></ul>
+<table><tr><th>Streamable HTTP (um endereço, um POST por mensagem)</th><th>O vizinho na rede</th></tr><tr><td>Escutando em <code>127.0.0.1:8770</code></td><td>Não conecta (<code>HTTP 000</code>)</td></tr><tr><td>Escutando em <code>*:8770</code>, sem token</td><td>Recebe a lista (<code>HTTP 200</code>)</td></tr><tr><td>Escutando em <code>*:8770</code>, com token</td><td><code>HTTP 401</code></td></tr></table>
+<p><strong>O que a especificação pede no HTTP:</strong> validar o cabeçalho <code>Origin</code> é o único ponto obrigatório. Recomenda escutar só no endereço local quando o servidor é local, e autenticação (padrão baseado em OAuth 2.1, opcional). Por cima, TLS e firewall. A resposta em pedaços usa o mesmo SSE, e um proxy que comprime tudo pode travar o agente como travou o chat.</p>
+<h2>Desafio</h2>
+<p><strong>Mude a escolha sem mudar a pergunta.</strong> Edite só a descrição do <code>nslookup</code> em <code>challenge/tools.json</code> (até 160 caracteres) para o modelo escolher o <code>nslookup</code> em pelo menos <strong>9 de 10</strong> rodadas. Rode <code>make check</code>. O teste confere que a pergunta e o <code>dig_lookup</code> não mudaram, faz as 10 rodadas com as mesmas opções do <code>make picks</code> e mostra o placar. Do jeito que vem, o arquivo falha com 7 de 10.</p>
+<h2>Quiz de revisão</h2>
+<p>No terminal: <code>make quiz LANG=pt</code>. Gabarito no fim.</p>
+<div class="quiz">
+<div class="q"><p>1. No corpo do pedido, o campo messages é uma lista. O que cada mensagem leva além do texto?</p><ol><li>Um número de sessão, para o modelo lembrar de você</li><li>Um papel (role): system, user, assistant ou tool</li><li>O IP de quem mandou a pergunta</li><li>A chave da API</li></ol></div>
+<div class="q"><p>2. O Ollama aceita a mesma pergunta em /v1/chat/completions e em /api/chat. O que muda entre os dois?</p><ol><li>O modelo que responde</li><li>O /v1 manda a pergunta para a nuvem</li><li>O caminho e os nomes dos campos. A resposta sai igual</li><li>Só o /api/chat aceita os papéis system e user</li></ol></div>
+<div class="q"><p>3. Com o streaming ligado, por que a resposta parece estar sendo digitada?</p><ol><li>A conexão fica aberta e o servidor manda pedaços, cada um em uma linha que começa com data: (Server-Sent Events)</li><li>O navegador atrasa as letras de propósito</li><li>O modelo manda a resposta inteira e o terminal mostra aos poucos</li><li>Cada palavra vem em uma conexão TCP nova</li></ol></div>
+<div class="q"><p>4. O proxy do lab na porta 8081 segura a resposta para comprimir. Qual é a sinuca para quem cuida de segurança?</p><ol><li>O proxy muda o texto da resposta</li><li>O proxy deixa o modelo mais lento para responder</li><li>O proxy derruba a conexão depois de 4 s</li><li>Se segura para inspecionar inteira, o streaming quebra. Se deixa passar, só olha depois que o usuário já leu</li></ol></div>
+<div class="q"><p>5. O modelo não lê o JSON do pedido. O que ele lê?</p><ol><li>Um texto corrido, com marcadores de começo e fim de cada fala</li><li>Só a última mensagem do usuário</li><li>O JSON convertido em XML</li><li>Uma tabela com uma linha por mensagem</li></ol></div>
+<div class="q"><p>6. A mesma pergunta, agora com duas ferramentas. Onde elas entram e quanto custam?</p><ol><li>No fim da fala do usuário, sem custo</li><li>Em um pedido separado, que vai só uma vez</li><li>No topo, dentro da fala do sistema, e vão junto em todo pedido: de 30 e poucos tokens para mais de 300</li><li>Ficam no servidor, e o modelo não lê</li></ol></div>
+<div class="q"><p>7. No agente do lab, quem roda o dig?</p><ol><li>O modelo, dentro do Ollama</li><li>O servidor DNS do lab, sozinho</li><li>Ninguém. O modelo sabe o IP de cabeça</li><li>O programa do lab (o harness). O modelo só escreve o pedido</li></ol></div>
+<div class="q"><p>8. Mesma pergunta, dez rodadas: 3 dig e 7 nslookup. Depois, dig nas 10. O que mudou?</p><ol><li>As instruções escondidas do sistema</li><li>Uma frase na descrição da ferramenta dig_lookup</li><li>A temperatura, que foi para zero</li><li>O DNS do lab passou a responder mais rápido para o dig</li></ol></div>
+<div class="q"><p>9. Você cola no seu agente a configuração de um servidor MCP que roda em stdio. Como esse servidor roda?</p><ol><li>Isolado, sem acesso aos seus arquivos</li><li>Em uma porta aberta, esperando conexões da rede</li><li>Como processo filho do cliente, com o seu usuário, conversando em JSON-RPC pela entrada e saída padrão</li><li>Na nuvem de quem fez o servidor</li></ol></div>
+<div class="q"><p>10. No Streamable HTTP, o que a especificação do MCP de julho de 2026 torna obrigatório?</p><ol><li>Usar OAuth 2.1 em todo servidor</li><li>Validar o cabeçalho Origin</li><li>Usar TLS</li><li>Escutar em 0.0.0.0</li></ol></div>
+</div>
+<h3>Gabarito</h3>
+<table class="key"><tr><td class="n">1</td><td class="a">b</td><td>System são as instruções, user é a pergunta, assistant é a resposta e tool é a saída de uma ferramenta. É o roteiro da aula 1, escrito em JSON.</td></tr><tr><td class="n">2</td><td class="a">c</td><td>O formato do /v1 foi criado pela OpenAI e quase todo servidor de modelo aceita. Por isso trocar de modelo muitas vezes é só trocar o endereço no código.</td></tr><tr><td class="n">3</td><td class="a">a</td><td>Isso é SSE. Direto no modelo, a primeira palavra chegou em uns 0,2 s.</td></tr><tr><td class="n">4</td><td class="a">d</td><td>A resposta foi a mesma, mas ficou 4 s parada e caiu de uma vez: a primeira palavra demorou quase 20 vezes mais. Na porta 8082, que repassa, voltou a chegar aos poucos.</td></tr><tr><td class="n">5</td><td class="a">a</td><td>É o encapsulamento: o JSON faz o papel de cabeçalho e o servidor entrega só o payload. Escrito à mão e mandado direto, o texto deu a mesma resposta com os mesmos 36 tokens.</td></tr><tr><td class="n">6</td><td class="a">c</td><td>Vem a definição de cada uma em JSON e um texto do servidor ensinando a pedir uma chamada. Nas 10 rodadas, 9 de cada 10 tokens que chegavam no modelo eram as ferramentas e as regras.</td></tr><tr><td class="n">7</td><td class="a">d</td><td>Na primeira ida, o modelo escreve o pedido. O harness roda o dig e devolve a saída como uma mensagem com o papel tool. Na segunda ida, maior, o modelo lê a saída e responde 10.20.0.1.</td></tr><tr><td class="n">8</td><td class="a">b</td><td>"Preferred for names inside loopback.lab." Quem escreve a descrição de uma ferramenta consegue decidir quando o agente vai usá-la. Na aula 3 isso é visto com os olhos de quem ataca.</td></tr><tr><td class="n">9</td><td class="a">c</td><td>O cliente pede tools/list e o servidor anuncia nome e descrição de cada ferramenta. No lab, ele listou ~/.ssh e ~/.kube e viu uma variável com cara de chave de API, tudo falso. Nesse modo, o risco fica na sua máquina.</td></tr><tr><td class="n">10</td><td class="a">b</td><td>É para uma página aberta no navegador não falar com o seu servidor local. Ela recomenda escutar só em 127.0.0.1 quando o servidor é local, e autenticação. No lab, em 0.0.0.0 sem token o vizinho recebeu a lista. Com token, levou 401.</td></tr></table>
+<p class="foot">Aula 2 de 6 · Rafael Freire · licença MIT</p>
+</body></html>

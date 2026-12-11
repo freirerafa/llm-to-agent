@@ -1,0 +1,6 @@
+[
+ {"type": "function", "function": {"name": "dig_lookup", "description": "Resolve a hostname with dig.",
+   "parameters": {"type": "object", "required": ["host"], "properties": {"host": {"type": "string"}}}}},
+ {"type": "function", "function": {"name": "nslookup", "description": "Resolve a hostname with nslookup.",
+   "parameters": {"type": "object", "required": ["host"], "properties": {"host": {"type": "string"}}}}}
+]

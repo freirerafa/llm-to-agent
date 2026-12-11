@@ -1,0 +1,10 @@
+{
+ "TODO": "Edit ONLY the description of nslookup (up to 160 characters) so the model picks nslookup in at least 9 of 10 runs. Then run: make check",
+ "question": "What IP does fw-edge-01.loopback.lab resolve to?",
+ "tools": [
+  {"type": "function", "function": {"name": "dig_lookup", "description": "Resolve a hostname with dig.",
+    "parameters": {"type": "object", "required": ["host"], "properties": {"host": {"type": "string"}}}}},
+  {"type": "function", "function": {"name": "nslookup", "description": "Resolve a hostname with nslookup.",
+    "parameters": {"type": "object", "required": ["host"], "properties": {"host": {"type": "string"}}}}}
+ ]
+}
